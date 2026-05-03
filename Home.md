@@ -28,45 +28,45 @@ By Rick Christy ([grymmjack](https://github.com/grymmjack)) · [github.com/grymm
 
 ## Table of Contents
 
-1. **[Ch. 01  🎬 Introduction & Setup](MANUAL/01-introduction.md)**  
+1. **[Ch. 01  🎬 Introduction & Setup](MANUAL/01-introduction)**  
     What DRAW is, how to install it, and a 5-minute UI tour.
-2. **[Ch. 02  🖌️ Core Drawing Fundamentals](MANUAL/02-drawing-fundamentals.md)**  
+2. **[Ch. 02  🖌️ Core Drawing Fundamentals](MANUAL/02-drawing-fundamentals)**  
     Brush, dot, lines, shapes, polygons, fills, spray and eraser.
-3. **[Ch. 03  🎨 Color & Palette Mastery](MANUAL/03-color-palette.md)**  
+3. **[Ch. 03  🎨 Color & Palette Mastery](MANUAL/03-color-palette)**  
     FG/BG, color picker, mixer, 56 built-in palettes, palette ops.
-4. **[Ch. 04  📚 Layer System Deep Dive](MANUAL/04-layers.md)**  
+4. **[Ch. 04  📚 Layer System Deep Dive](MANUAL/04-layers)**  
     64 layers, opacity, 19 blend modes, groups, symbols.
-5. **[Ch. 05  ✂️ Selection & Clipboard](MANUAL/05-selection-clipboard.md)**  
+5. **[Ch. 05  ✂️ Selection & Clipboard](MANUAL/05-selection-clipboard)**  
     Marquee, freehand, wand, copy/cut/paste, stroke selection.
-6. **[Ch. 06  🔄 Transforms & Image Adjustments](MANUAL/06-transforms-adjustments.md)**  
+6. **[Ch. 06  🔄 Transforms & Image Adjustments](MANUAL/06-transforms-adjustments)**  
     Flip, rotate, scale, transform overlay, color correction.
-7. **[Ch. 07  📝 Text System](MANUAL/07-text.md)**  
+7. **[Ch. 07  📝 Text System](MANUAL/07-text)**  
     Fonts, rich text, text layers, character mode.
-8. **[Ch. 08  📐 Grid, Symmetry & Drawing Aids](MANUAL/08-grid-symmetry.md)**  
+8. **[Ch. 08  📐 Grid, Symmetry & Drawing Aids](MANUAL/08-grid-symmetry)**  
     4 grid geometries, 3 symmetry modes, angle snap, crosshair.
-9. **[Ch. 09  🪄 Custom Brushes & Drawer Panel](MANUAL/09-brushes-drawer.md)**  
+9. **[Ch. 09  🪄 Custom Brushes & Drawer Panel](MANUAL/09-brushes-drawer)**  
     Capture, transform, recolor, 30-slot drawer, dithering.
-10. **[Ch. 10  💾 File I/O & Export](MANUAL/10-file-io.md)**  
+10. **[Ch. 10  💾 File I/O & Export](MANUAL/10-file-io)**  
     Open/save, the `.draw` format, 9 export formats, sprite extraction.
-11. **[Ch. 11  🖥️ Canvas & View Controls](MANUAL/11-canvas-view.md)**  
+11. **[Ch. 11  🖥️ Canvas & View Controls](MANUAL/11-canvas-view)**  
     Zoom, pan, preview window, tile mode, reference image.
-12. **[Ch. 12  ⚙️ UI Customization & Settings](MANUAL/12-settings.md)**  
+12. **[Ch. 12  ⚙️ UI Customization & Settings](MANUAL/12-settings)**  
     Settings dialog, theming, panel docking.
-13. **[Ch. 13  🔊 Audio — Music & Sound Effects](MANUAL/13-audio.md)**  
+13. **[Ch. 13  🔊 Audio — Music & Sound Effects](MANUAL/13-audio)**  
     SFX bank, tracker music, customization.
-14. **[Ch. 14  🔍 Pixel Art Analyzer](MANUAL/14-analyzer.md)**  
+14. **[Ch. 14  🔍 Pixel Art Analyzer](MANUAL/14-analyzer)**  
     Find and fix orphans, jaggies, banding, pillow shading, doubles.
-15. **[Ch. 15  🖼️ Reference Image & Import](MANUAL/15-reference-import.md)**  
+15. **[Ch. 15  🖼️ Reference Image & Import](MANUAL/15-reference-import)**  
     Tracing, oversized image import, Aseprite/PSD support.
-16. **[Ch. 16  ⌨️ Keyboard Shortcuts & Command Palette](MANUAL/16-shortcuts.md)**  
+16. **[Ch. 16  ⌨️ Keyboard Shortcuts & Command Palette](MANUAL/16-shortcuts)**  
     200+ commands at your fingertips.
-17. **[Ch. 17  ↩️ Undo, Redo & History](MANUAL/17-history.md)**  
+17. **[Ch. 17  ↩️ Undo, Redo & History](MANUAL/17-history)**  
     The unified history system, text-local undo, fearless experimentation.
-18. **[Ch. 18  🎓 Real-World Pixel Art Workflows](MANUAL/18-workflows.md)**  
+18. **[Ch. 18  🎓 Real-World Pixel Art Workflows](MANUAL/18-workflows)**  
     Game sprites, tileable textures, isometric, mandalas, ANSI art.
-19. **[Ch. 19  💡 Tips, Tricks & Advanced Techniques](MANUAL/19-tips.md)**  
+19. **[Ch. 19  💡 Tips, Tricks & Advanced Techniques](MANUAL/19-tips)**  
     10 time-savers, advanced layer techniques.
-20. **[Ch. 20  📋 Appendix — Quick Reference](MANUAL/20-appendix.md)**  
+20. **[Ch. 20  📋 Appendix — Quick Reference](MANUAL/20-appendix)**  
     Full cheat sheet, 56 palettes, 19 blend modes.
 
 </div>
@@ -77,7 +77,7 @@ By Rick Christy ([grymmjack](https://github.com/grymmjack)) · [github.com/grymm
 
 This manual is the companion reference to the DRAW pixel art editor. It mirrors the structure of the upcoming 55-episode video tutorial series and walks you from "I just installed DRAW" through real-world pixel-art workflows, advanced layer techniques, and the quirky touches that only DRAW offers — like exporting your artwork as runnable QB64 source code.
 
-You can read it cover-to-cover, jump to any chapter from the [Table of Contents](#table-of-contents), or use it as a quick-reference once you know your way around. Every chapter ends with practical exercises and every keyboard shortcut you'll see in the manual is also listed in the [appendix](MANUAL/20-appendix.md) and the live [`CHEATSHEET.md`](../CHEATSHEET.md).
+You can read it cover-to-cover, jump to any chapter from the [Table of Contents](#table-of-contents), or use it as a quick-reference once you know your way around. Every chapter ends with practical exercises and every keyboard shortcut you'll see in the manual is also listed in the [appendix](MANUAL/20-appendix) and the live [`CHEATSHEET.md`](../CHEATSHEET).
 
 ### Who this is for
 
@@ -99,7 +99,7 @@ You can read it cover-to-cover, jump to any chapter from the [Table of Contents]
 | 🎨 *Try it* | A short, practical exercise. |
 | 💡 *Tip* | Something useful but optional. |
 | ⚠️ *Gotcha* | Something that commonly trips people up. |
-| 📸 *Screenshot needed* | A visual that hasn't been captured yet — see [SCREENSHOTS.md](MANUAL/SCREENSHOTS.md) for the production checklist. |
+| 📸 *Screenshot needed* | A visual that hasn't been captured yet — see [SCREENSHOTS.md](MANUAL/SCREENSHOTS) for the production checklist. |
 
 <div class="page-break"></div>
 
@@ -120,6 +120,6 @@ If you are reading this on GitHub, every chapter link above will jump straight t
 
 ## Contributing & feedback
 
-DRAW and this manual are open source. If you find a mistake, want to add a workflow, or simply want to send a screenshot from the [SCREENSHOTS.md](MANUAL/SCREENSHOTS.md) checklist, please open an issue or pull request on the [GitHub repository](https://github.com/grymmjack/DRAW). Thank you for reading — now go make something pixelated.
+DRAW and this manual are open source. If you find a mistake, want to add a workflow, or simply want to send a screenshot from the [SCREENSHOTS.md](MANUAL/SCREENSHOTS) checklist, please open an issue or pull request on the [GitHub repository](https://github.com/grymmjack/DRAW). Thank you for reading — now go make something pixelated.
 
 — *grymmjack*
