@@ -50,4 +50,4 @@ All audio settings persist in `DRAW.cfg`.
 
 ---
 
-➡️ Next: [Chapter 14 — Pixel Art Analyzer](14-analyzer)
+➡️ Next: [Chapter 14 — Pixel Art Analyzer](14 - Analyzer)

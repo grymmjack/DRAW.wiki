@@ -105,4 +105,4 @@
 
 ---
 
-➡️ Next: [Chapter 19 — Tips, Tricks & Advanced Techniques](19-tips)
+➡️ Next: [Chapter 19 — Tips, Tricks & Advanced Techniques](19 - Tips)

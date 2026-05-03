@@ -105,4 +105,4 @@ Every adjustment **preserves the alpha channel** and is undone in a single `Ctrl
 
 ---
 
-➡️ Next: [Chapter 7 — Text System](07-text)
+➡️ Next: [Chapter 7 — Text System](07 - Text)

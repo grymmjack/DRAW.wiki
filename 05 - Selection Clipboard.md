@@ -86,4 +86,4 @@ This is the cleanest way to outline finished sprites in a uniform thickness.
 
 ---
 
-➡️ Next: [Chapter 6 — Transforms & Image Adjustments](06-transforms-adjustments)
+➡️ Next: [Chapter 6 — Transforms & Image Adjustments](06 - Transforms Adjustments)

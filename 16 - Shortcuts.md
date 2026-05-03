@@ -82,4 +82,4 @@ For everything else, use the Command Palette or read the chapter where the featu
 
 ---
 
-➡️ Next: [Chapter 17 — Undo, Redo & History](17-history)
+➡️ Next: [Chapter 17 — Undo, Redo & History](17 - History)

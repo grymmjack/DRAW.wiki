@@ -55,4 +55,4 @@ Align Left / Center / Right and Distribute Horizontally are the fastest way to o
 
 ---
 
-➡️ Next: [Chapter 20 — Appendix: Quick Reference](20-appendix)
+➡️ Next: [Chapter 20 — Appendix: Quick Reference](20 - Appendix)

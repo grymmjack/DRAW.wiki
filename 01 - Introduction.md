@@ -104,4 +104,4 @@ The single most important keystroke to remember on day one is `?` — that opens
   <img src="https://raw.githubusercontent.com/grymmjack/DRAW/main/docs/MANUAL/images/ch01-command-palette.png" alt="Chapter 1 - Command Palette" style="max-width: 3.5in; width: 65%; height: auto;" />
 </div>
 
-➡️ Next: [Chapter 2 — Core Drawing Fundamentals](02-drawing-fundamentals)
+➡️ Next: [Chapter 2 — Core Drawing Fundamentals](02 - Drawing Fundamentals)

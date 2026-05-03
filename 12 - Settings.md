@@ -87,4 +87,4 @@ The cursor system uses your OS-native cursor for UI hovers and a custom-painted 
 
 ---
 
-➡️ Next: [Chapter 13 — Audio: Music & Sound Effects](13-audio)
+➡️ Next: [Chapter 13 — Audio: Music & Sound Effects](13 - Audio)
