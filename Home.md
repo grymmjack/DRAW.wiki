@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="MANUAL/images/DRAW-logo-hd.png" alt="DRAW logo" width="512" />
+<img src="https://raw.githubusercontent.com/grymmjack/DRAW/main/docs/MANUAL/images/DRAW-logo-hd.png" alt="DRAW logo" width="512" />
 
 # DRAW — User Manual
 
@@ -12,7 +12,7 @@ By Rick Christy ([grymmjack](https://github.com/grymmjack)) · [github.com/grymm
 
 ---
 
-<img src="../ASSETS/ICONS/icon-1024.png" alt="DRAW icon" width="256" />
+<img src="https://raw.githubusercontent.com/grymmjack/DRAW/main/ASSETS/ICONS/icon-1024.png" alt="DRAW icon" width="256" />
 
 ---
 
