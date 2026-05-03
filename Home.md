@@ -28,45 +28,45 @@ By Rick Christy ([grymmjack](https://github.com/grymmjack)) · [github.com/grymm
 
 ## Table of Contents
 
-1. **[Ch. 01  🎬 Introduction & Setup](MANUAL/01-introduction)**  
+1. **[Ch. 01  🎬 Introduction & Setup](01%20-%20Introduction)**  
     What DRAW is, how to install it, and a 5-minute UI tour.
-2. **[Ch. 02  🖌️ Core Drawing Fundamentals](MANUAL/02-drawing-fundamentals)**  
+2. **[Ch. 02  🖌️ Core Drawing Fundamentals](02%20-%20Drawing%20Fundamentals)**  
     Brush, dot, lines, shapes, polygons, fills, spray and eraser.
-3. **[Ch. 03  🎨 Color & Palette Mastery](MANUAL/03-color-palette)**  
+3. **[Ch. 03  🎨 Color & Palette Mastery](03%20-%20Color%20Palette)**  
     FG/BG, color picker, mixer, 56 built-in palettes, palette ops.
-4. **[Ch. 04  📚 Layer System Deep Dive](MANUAL/04-layers)**  
+4. **[Ch. 04  📚 Layer System Deep Dive](04%20-%20Layers)**  
     64 layers, opacity, 19 blend modes, groups, symbols.
-5. **[Ch. 05  ✂️ Selection & Clipboard](MANUAL/05-selection-clipboard)**  
+5. **[Ch. 05  ✂️ Selection & Clipboard](05%20-%20Selection%20Clipboard)**  
     Marquee, freehand, wand, copy/cut/paste, stroke selection.
-6. **[Ch. 06  🔄 Transforms & Image Adjustments](MANUAL/06-transforms-adjustments)**  
+6. **[Ch. 06  🔄 Transforms & Image Adjustments](06%20-%20Transforms%20Adjustments)**  
     Flip, rotate, scale, transform overlay, color correction.
-7. **[Ch. 07  📝 Text System](MANUAL/07-text)**  
+7. **[Ch. 07  📝 Text System](07%20-%20Text)**  
     Fonts, rich text, text layers, character mode.
-8. **[Ch. 08  📐 Grid, Symmetry & Drawing Aids](MANUAL/08-grid-symmetry)**  
+8. **[Ch. 08  📐 Grid, Symmetry & Drawing Aids](08%20-%20Grid%20Symmetry)**  
     4 grid geometries, 3 symmetry modes, angle snap, crosshair.
-9. **[Ch. 09  🪄 Custom Brushes & Drawer Panel](MANUAL/09-brushes-drawer)**  
+9. **[Ch. 09  🪄 Custom Brushes & Drawer Panel](09%20-%20Brushes%20Drawer)**  
     Capture, transform, recolor, 30-slot drawer, dithering.
-10. **[Ch. 10  💾 File I/O & Export](MANUAL/10-file-io)**  
+10. **[Ch. 10  💾 File I/O & Export](10%20-%20File%20Io)**  
     Open/save, the `.draw` format, 9 export formats, sprite extraction.
-11. **[Ch. 11  🖥️ Canvas & View Controls](MANUAL/11-canvas-view)**  
+11. **[Ch. 11  🖥️ Canvas & View Controls](11%20-%20Canvas%20View)**  
     Zoom, pan, preview window, tile mode, reference image.
-12. **[Ch. 12  ⚙️ UI Customization & Settings](MANUAL/12-settings)**  
+12. **[Ch. 12  ⚙️ UI Customization & Settings](12%20-%20Settings)**  
     Settings dialog, theming, panel docking.
-13. **[Ch. 13  🔊 Audio — Music & Sound Effects](MANUAL/13-audio)**  
+13. **[Ch. 13  🔊 Audio — Music & Sound Effects](13%20-%20Audio)**  
     SFX bank, tracker music, customization.
-14. **[Ch. 14  🔍 Pixel Art Analyzer](MANUAL/14-analyzer)**  
+14. **[Ch. 14  🔍 Pixel Art Analyzer](14%20-%20Analyzer)**  
     Find and fix orphans, jaggies, banding, pillow shading, doubles.
-15. **[Ch. 15  🖼️ Reference Image & Import](MANUAL/15-reference-import)**  
+15. **[Ch. 15  🖼️ Reference Image & Import](15%20-%20Reference%20Import)**  
     Tracing, oversized image import, Aseprite/PSD support.
-16. **[Ch. 16  ⌨️ Keyboard Shortcuts & Command Palette](MANUAL/16-shortcuts)**  
+16. **[Ch. 16  ⌨️ Keyboard Shortcuts & Command Palette](16%20-%20Shortcuts)**  
     200+ commands at your fingertips.
-17. **[Ch. 17  ↩️ Undo, Redo & History](MANUAL/17-history)**  
+17. **[Ch. 17  ↩️ Undo, Redo & History](17%20-%20History)**  
     The unified history system, text-local undo, fearless experimentation.
-18. **[Ch. 18  🎓 Real-World Pixel Art Workflows](MANUAL/18-workflows)**  
+18. **[Ch. 18  🎓 Real-World Pixel Art Workflows](18%20-%20Workflows)**  
     Game sprites, tileable textures, isometric, mandalas, ANSI art.
-19. **[Ch. 19  💡 Tips, Tricks & Advanced Techniques](MANUAL/19-tips)**  
+19. **[Ch. 19  💡 Tips, Tricks & Advanced Techniques](19%20-%20Tips)**  
     10 time-savers, advanced layer techniques.
-20. **[Ch. 20  📋 Appendix — Quick Reference](MANUAL/20-appendix)**  
+20. **[Ch. 20  📋 Appendix — Quick Reference](20%20-%20Appendix)**  
     Full cheat sheet, 56 palettes, 19 blend modes.
 
 </div>
@@ -77,7 +77,7 @@ By Rick Christy ([grymmjack](https://github.com/grymmjack)) · [github.com/grymm
 
 This manual is the companion reference to the DRAW pixel art editor. It mirrors the structure of the upcoming 55-episode video tutorial series and walks you from "I just installed DRAW" through real-world pixel-art workflows, advanced layer techniques, and the quirky touches that only DRAW offers — like exporting your artwork as runnable QB64 source code.
 
-You can read it cover-to-cover, jump to any chapter from the [Table of Contents](#table-of-contents), or use it as a quick-reference once you know your way around. Every chapter ends with practical exercises and every keyboard shortcut you'll see in the manual is also listed in the [appendix](MANUAL/20-appendix) and the live [`CHEATSHEET.md`](../CHEATSHEET).
+You can read it cover-to-cover, jump to any chapter from the [Table of Contents](#table-of-contents), or use it as a quick-reference once you know your way around. Every chapter ends with practical exercises and every keyboard shortcut you'll see in the manual is also listed in the [appendix](20%20-%20Appendix) and the live [`CHEATSHEET.md`](../CHEATSHEET).
 
 ### Who this is for
 

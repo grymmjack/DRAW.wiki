@@ -112,4 +112,4 @@ The eraser uses your current brush size, shape, and even custom-brush stamp. The
 
 ---
 
-➡️ Next: [Chapter 3 — Color & Palette Mastery](03 - Color Palette)
+➡️ Next: [Chapter 3 — Color & Palette Mastery](03%20-%20Color%20Palette)

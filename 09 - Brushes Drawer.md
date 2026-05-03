@@ -116,4 +116,4 @@ When painting gradients (or applying Posterize) you can pick from:
 
 ---
 
-➡️ Next: [Chapter 10 — File I/O & Export](10 - File Io)
+➡️ Next: [Chapter 10 — File I/O & Export](10%20-%20File%20Io)

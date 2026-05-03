@@ -111,4 +111,4 @@ Hold `Shift` to display a full-screen crosshair through the cursor — invaluabl
 
 ---
 
-➡️ Next: [Chapter 9 — Custom Brushes & Drawer Panel](09 - Brushes Drawer)
+➡️ Next: [Chapter 9 — Custom Brushes & Drawer Panel](09%20-%20Brushes%20Drawer)

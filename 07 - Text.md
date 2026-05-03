@@ -113,4 +113,4 @@ Open with `Ctrl+M` for a 16×16 grid of all 256 glyphs in the active font.
 
 ---
 
-➡️ Next: [Chapter 8 — Grid, Symmetry & Drawing Aids](08 - Grid Symmetry)
+➡️ Next: [Chapter 8 — Grid, Symmetry & Drawing Aids](08%20-%20Grid%20Symmetry)

@@ -50,4 +50,4 @@ DRAW reads `.ase` / `.aseprite` and `.psd` files directly via `File → Open Ase
 
 ---
 
-➡️ Next: [Chapter 16 — Keyboard Shortcuts & Command Palette](16 - Shortcuts)
+➡️ Next: [Chapter 16 — Keyboard Shortcuts & Command Palette](16%20-%20Shortcuts)

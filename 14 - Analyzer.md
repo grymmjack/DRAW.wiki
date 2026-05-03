@@ -39,4 +39,4 @@ The analyzer uses a precompute engine for fast incremental analysis. After the f
 
 ---
 
-➡️ Next: [Chapter 15 — Reference Image & Import](15 - Reference Import)
+➡️ Next: [Chapter 15 — Reference Image & Import](15%20-%20Reference%20Import)

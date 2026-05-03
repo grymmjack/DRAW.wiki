@@ -108,4 +108,4 @@ There is a related command, **Extract From Grid…**, which slices a regular gri
 
 ---
 
-➡️ Next: [Chapter 11 — Canvas & View Controls](11 - Canvas View)
+➡️ Next: [Chapter 11 — Canvas & View Controls](11%20-%20Canvas%20View)

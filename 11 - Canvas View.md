@@ -64,7 +64,7 @@ Independent zoom and pan inside the preview, plus **`Alt`+Click to color-pick** 
 ### Other view options
 
 - **Grayscale Preview** — `Ctrl+Alt+Shift+G`. Inspect value structure without color distraction.
-- **Reference Image** — `Ctrl+R`. See [Chapter 15](15 - Reference Import).
+- **Reference Image** — `Ctrl+R`. See [Chapter 15](15%20-%20Reference%20Import).
 
 ### Canvas fill & clear
 
@@ -79,4 +79,4 @@ Independent zoom and pan inside the preview, plus **`Alt`+Click to color-pick** 
 
 ---
 
-➡️ Next: [Chapter 12 — UI Customization & Settings](12 - Settings)
+➡️ Next: [Chapter 12 — UI Customization & Settings](12%20-%20Settings)

@@ -30,4 +30,4 @@ The single biggest productivity unlock in DRAW is: **try things**. Symmetry, pal
 
 ---
 
-➡️ Next: [Chapter 18 — Real-World Pixel Art Workflows](18 - Workflows)
+➡️ Next: [Chapter 18 — Real-World Pixel Art Workflows](18%20-%20Workflows)

@@ -113,4 +113,4 @@ When you first enter Palette Ops, DRAW automatically creates a **`[DOCUMENT]` pa
 
 ---
 
-➡️ Next: [Chapter 4 — Layer System Deep Dive](04 - Layers)
+➡️ Next: [Chapter 4 — Layer System Deep Dive](04%20-%20Layers)

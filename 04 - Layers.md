@@ -127,4 +127,4 @@ Create them via `Layer → New Symbol Layer` or `Layer → Convert to Symbol`.
 
 ---
 
-➡️ Next: [Chapter 5 — Selection & Clipboard](05 - Selection Clipboard)
+➡️ Next: [Chapter 5 — Selection & Clipboard](05%20-%20Selection%20Clipboard)
