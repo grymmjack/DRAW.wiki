@@ -15,11 +15,12 @@
 | Zoom in/out continuously | `Ctrl`+Mouse wheel |
 | Zoom in / out 1 step | `Ctrl+=` / `Ctrl+-` |
 | Reset to 100% | `Ctrl+0` |
+| Zoom to canonical level | Hold `Z` and press `1-8` for 100%-800%, `9` for 1600%, and `0` for 3200% |
 | Zoom tool | `Z` (![zoom](../../ASSETS/THEMES/DEFAULT/IMAGES/TOOLBOX/zoom.png)) |
 | Zoom to dragged region | `Z` then drag |
 | Zoom out (Zoom tool) | `Alt`+Click |
 
-Zoom snaps to canonical levels: 25%, 50%, 75%, 100%, 200%, 300%, 400%, 600%, 800%.
+Zoom snaps to canonical levels: 25%, 50%, 75%, 100%, 200%, 300%, 400%, 600%, 800%, 1600%, 3200%
 
 ### Pan
 
