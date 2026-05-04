@@ -75,6 +75,9 @@ Independent zoom and pan inside the preview, plus **`Alt`+Click to color-pick** 
 ### Canvas crop & resize
 
 - **Crop tool** (![crop](../../ASSETS/THEMES/DEFAULT/IMAGES/TOOLBOX/crop.png)) — interactive with handles; commit with Enter.
+  - Drag handles **inward** to trim the canvas to the selected region.
+  - Drag handles **outward past a canvas edge** to **grow** the canvas in that direction — new pixels are transparent on all layers. This is a quick alternative to the canvas resize dialog when you just need to add space on one side.
+  - Arrow keys nudge the crop box 1px; `Shift+Arrow` nudges 10px.
 - **Image → Canvas Resize…** — dialog with anchor selection and pixel/percent toggle.
 
 ---
