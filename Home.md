@@ -6,7 +6,7 @@
 
 ### A pixel art editor written in QB64-PE — that exports your artwork as QB64 source code.
 
-**Version 1.4.0** · Manual revision 2026-05-10
+**Version 1.4.1** · Manual revision 2026-05-10
 
 By Rick Christy ([grymmjack](https://github.com/grymmjack)) · [github.com/grymmjack/DRAW](https://github.com/grymmjack/DRAW) · MIT License
 
