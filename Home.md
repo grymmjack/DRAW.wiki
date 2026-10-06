@@ -6,7 +6,7 @@
 
 ### A pixel art editor written in QB64-PE — that exports your artwork as QB64 source code.
 
-**Version 1.6.0** · Manual revision 2026-06-07
+**Version 2.5.1** · Manual revision 2026-10-06
 
 By Rick Christy ([grymmjack](https://github.com/grymmjack)) · [github.com/grymmjack/DRAW](https://github.com/grymmjack/DRAW) · MIT License
 
@@ -33,7 +33,7 @@ By Rick Christy ([grymmjack](https://github.com/grymmjack)) · [github.com/grymm
 2. **[Ch. 02  🖌️ Core Drawing Fundamentals](02%20-%20Drawing%20Fundamentals)**  
     Brush, dot, lines, shapes, polygons, fills, spray and eraser.
 3. **[Ch. 03  🎨 Color & Palette Mastery](03%20-%20Color%20Palette)**  
-    FG/BG, color picker, mixer, 56 built-in palettes, palette ops.
+    FG/BG, color picker, mixer, 56 built-in palettes, palette ops, color cycling.
 4. **[Ch. 04  📚 Layer System Deep Dive](04%20-%20Layers)**  
     64 layers, opacity, 19 blend modes, groups, symbols.
 5. **[Ch. 05  ✂️ Selection & Clipboard](05%20-%20Selection%20Clipboard)**  
@@ -47,7 +47,7 @@ By Rick Christy ([grymmjack](https://github.com/grymmjack)) · [github.com/grymm
 9. **[Ch. 09  🪄 Custom Brushes & Drawer Panel](09%20-%20Brushes%20Drawer)**  
     Capture, transform, recolor, 30-slot drawer, dithering.
 10. **[Ch. 10  💾 File I/O & Export](10%20-%20File%20Io)**  
-    Open/save, the `.draw` format, 9 export formats, sprite extraction.
+    Open/save, the `.draw` format, 9 export formats, color cycling formats (QB64, GIF, LBM), sprite extraction.
 11. **[Ch. 11  🖥️ Canvas & View Controls](11%20-%20Canvas%20View)**  
     Zoom, pan, preview window, tile mode, reference image.
 12. **[Ch. 12  ⚙️ UI Customization & Settings](12%20-%20Settings)**  
@@ -69,6 +69,9 @@ By Rick Christy ([grymmjack](https://github.com/grymmjack)) · [github.com/grymm
 20. **[Ch. 20  📋 Appendix — Quick Reference](20%20-%20Appendix)**  
     Full cheat sheet, 56 palettes, 19 blend modes.
 
+21. **[Ch. 21  🤖 AI Image Generation](21%20-%20Ai%20Generation)**  
+    Optional and off by default. External generators, prompts, styles, batches.
+
 </div>
 
 <div class="page-break"></div>
@@ -77,7 +80,7 @@ By Rick Christy ([grymmjack](https://github.com/grymmjack)) · [github.com/grymm
 
 This manual is the companion reference to the DRAW pixel art editor. It mirrors the structure of the upcoming 55-episode video tutorial series and walks you from "I just installed DRAW" through real-world pixel-art workflows, advanced layer techniques, and the quirky touches that only DRAW offers — like exporting your artwork as runnable QB64 source code.
 
-You can read it cover-to-cover, jump to any chapter from the [Table of Contents](#table-of-contents), or use it as a quick-reference once you know your way around. Every chapter ends with practical exercises and every keyboard shortcut you'll see in the manual is also listed in the [appendix](20%20-%20Appendix) and the live [`CHEATSHEET.md`](../CHEATSHEET).
+You can read it cover-to-cover, jump to any chapter from the [Table of Contents](#table-of-contents), or use it as a quick-reference once you know your way around. Every chapter ends with practical exercises and every keyboard shortcut you'll see in the manual is also listed in the [appendix](20%20-%20Appendix) and the live, registry-generated [`SHORTCUTS.md`](../SHORTCUTS) (keyboard **and** mouse).
 
 ### Who this is for
 
@@ -108,7 +111,7 @@ You can read it cover-to-cover, jump to any chapter from the [Table of Contents]
 docs/
 ├── MANUAL.md            ← this cover + master TOC
 └── MANUAL/
-    ├── 01-introduction.md       … 20-appendix.md
+    ├── 01-introduction.md       … 21-ai-generation.md
     ├── SCREENSHOTS.md   ← capture checklist for missing visuals
     └── images/          ← captured screenshots + placeholder.svg
 ```

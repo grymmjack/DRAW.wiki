@@ -20,3 +20,4 @@
 - [[18 - Workflows]]
 - [[19 - Tips]]
 - [[20 - Appendix]]
+- [[21 - Ai Generation]]

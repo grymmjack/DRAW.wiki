@@ -6,7 +6,7 @@
 
 ## Canonical reference
 
-The complete, always-up-to-date list of keyboard shortcuts lives in [`CHEATSHEET.md`](https://github.com/grymmjack/DRAW/blob/main/CHEATSHEET.md) at the repository root. The summary below is curated for quick visual scanning — when in doubt, the canonical file wins.
+The complete, always-up-to-date list of keyboard **and mouse** shortcuts lives in [`SHORTCUTS.md`](../../SHORTCUTS) at the repository root — generated directly from the input registry. The summary below is curated for quick visual scanning — when in doubt, the canonical file wins. All of these are rebindable via **Edit → Customize Controls** (see Chapter 16).
 
 ## Keyboard shortcut summary
 
@@ -52,10 +52,11 @@ The complete, always-up-to-date list of keyboard shortcuts lives in [`CHEATSHEET
 
 | Action | Shortcut |
 | --- | --- |
-| Zoom in / out | `Ctrl+=` / `Ctrl+-`, `Ctrl`+Wheel |
+| Zoom in / out | `Ctrl+=` / `Ctrl+-`, Mouse Wheel (Zoom tool: right-click zooms out) |
+| Brush size − / + | `[` / `]`, `Ctrl`+Wheel, wheel tilt left/right |
 | Reset zoom | `Ctrl+0` |
 | Reset pan + zoom | Double-middle-click |
-| Pan | Middle-drag, `Space`+drag |
+| Pan | Middle-drag, `Space`+drag (or bind the wheel/tilt to Pan in Customize Controls) |
 | Pattern tile | View menu / Advanced Bar |
 | Grayscale preview | `Ctrl+Alt+Shift+G` |
 | Reference image | `Ctrl+R` |
@@ -66,7 +67,7 @@ The complete, always-up-to-date list of keyboard shortcuts lives in [`CHEATSHEET
 | Action | Shortcut |
 | --- | --- |
 | Swap FG / BG | `X` |
-| Reset FG / BG | `Ctrl+D` |
+| Reset FG / BG | *Palette menu → Default Colors* |
 | BG = transparent | `Shift+Delete` |
 | Paint opacity | `0`–`9` |
 | Temp picker FG / BG | `Alt`+L-click / R-click |
@@ -91,7 +92,7 @@ The complete, always-up-to-date list of keyboard shortcuts lives in [`CHEATSHEET
 | Select All / Deselect | `Ctrl+A` / `Ctrl+D` |
 | Invert | `Ctrl+Shift+I` |
 | Copy / Cut / Paste | `Ctrl+C` / `X` / `V` |
-| Paste in Place | `Ctrl+Alt+Shift+V` |
+| Paste in Place | *Edit menu* |
 | Copy Merged | `Ctrl+Shift+C` |
 | Copy / Cut to New Layer | `Ctrl+Alt+C` / `X` |
 
@@ -103,7 +104,7 @@ The complete, always-up-to-date list of keyboard shortcuts lives in [`CHEATSHEET
 | Group / Ungroup | `Ctrl+G` / `Ctrl+Shift+U` |
 | Group selected | `Ctrl+Shift+G` |
 | Move up / down | `Ctrl+PgUp` / `Ctrl+PgDn` |
-| Move to top / bottom | `Ctrl+Home` / `Ctrl+End` |
+| Move to top / bottom | `Ctrl+Shift+]` / `Ctrl+Shift+[` |
 | Merge Down / Visible | `Ctrl+Alt+E` / `Ctrl+Alt+Shift+E` |
 
 ### History / Edit
@@ -124,6 +125,14 @@ The complete, always-up-to-date list of keyboard shortcuts lives in [`CHEATSHEET
 | Grid size − / + | `,` / `.` |
 | Cycle geometry | `Ctrl+'` |
 | Cycle symmetry | `F7` |
+
+### AI (only when AI features are enabled)
+
+| Action | Shortcut |
+| --- | --- |
+| Cancel AI generation / batch | `Ctrl+Alt+K` |
+
+See [Ch. 21 — AI Image Generation](21%20-%20Ai%20Generation).
 
 ---
 

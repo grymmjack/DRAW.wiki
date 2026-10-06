@@ -12,7 +12,7 @@ Open the settings dialog with `Ctrl+,` (comma) or `Edit → Settings`. The dialo
 
 | Tab | What it controls |
 | --- | --- |
-| **General** | Display scale, fullscreen toggle, FPS limit, UI scaling. |
+| **General** | Display scale, fullscreen toggle, FPS limit, UI scaling, tooltips and the **Help Card** (on/off, which edge of the canvas area it docks to, hover delay), **Enable AI Features**. |
 | **Grid** | Default grid size, geometry, alignment, snap state, crosshair appearance. |
 | **Palette** | Default palette, recent-palettes list size, Lospec UI visibility. |
 | **Panels** | Default visibility for Toolbox, Layers, Edit Bar, Advanced Bar, Preview, Character Map, Drawer, Color Mixer. |
@@ -20,6 +20,37 @@ Open the settings dialog with `Ctrl+,` (comma) or `Edit → Settings`. The dialo
 | **Fonts** | Default font and size, paths to scan for TTF/OTF. |
 | **Appearance** | Various color scheme configurations. |
 | **Directories** | Where DRAW looks for templates, palettes, music. |
+
+### Enable AI Features
+
+AI image generation is **off by default**, and while it is off DRAW surfaces
+nothing about it — no AI menu, no commands, no layer markers, no status text.
+Some people want nothing to do with generative tooling, and a disabled-but-
+visible feature is still in the way.
+
+Tick **Enable AI Features** in the General tab to turn it on. That checkbox is
+the only place AI is mentioned while disabled. See
+[Ch. 21 — AI Image Generation](21%20-%20Ai%20Generation).
+
+### User fonts
+
+Drop your own fonts into DRAW's **user data directory** and they show up in the
+font pickers — no reinstall, no config editing. The base folder is
+`<data>/FONTS/` (Linux `~/.local/share/DRAW/FONTS/`, with the platform data-dir
+equivalent on macOS/Windows). Where each type goes:
+
+| Font type | Extensions | Where to put it |
+| --- | --- | --- |
+| **TTF / OTF** | `.ttf` `.otf` | `FONTS/` root **or** any subfolder |
+| **Bitmap** | `.fxx`/F16/F14/F08, `.psf`, `.bdf`, `.pcf`, `.fon` | a **subfolder** of `FONTS/` |
+| **Color bitmap (CBF)** | DPaint-style `.bmp` spritesheets | a **subfolder** of `FONTS/` |
+| **TheDraw** | `.TDF` | `FONTS/THEDRAW/` — plain `.TDF` files, no `.TDX` index needed |
+
+A subfolder's name becomes its group label in the font dropdown. Each source has
+a checkbox in the **Fonts** settings tab — **User TTF/OTF Fonts**, **User Bitmap
+Fonts**, **User TDF Fonts** — mirrored by `FONTS_INCLUDE_USER`,
+`FONTS_INCLUDE_USER_BITMAP`, and `FONTS_INCLUDE_USER_TDF` in `DRAW.cfg`. Toggles
+take effect on the next launch.
 
 ### `DRAW.cfg`
 
@@ -29,6 +60,13 @@ CLI flags:
 
 - `--config /path/to/your.cfg` — use a non-default config file.
 - `--config-upgrade` — reconcile your existing config with any new defaults introduced by an upgrade. Recommended after each release.
+- `--option KEY=VALUE` — override any config key from the command line (repeatable; beats the `.cfg`). E.g. `--option FONTS_INCLUDE_USER_TDF=TRUE`.
+- `--options-list` — print every config key with its default and description, then exit.
+- `--cfg` — print the path of the config file DRAW is actually using (after `--config`, OS-specific files and `--portable` are taken into account), then exit. Handy as `vim $(DRAW --cfg)`.
+- `--dirs` — list every DRAW folder: config, data, cache, crash logs, templates, brush/pattern/gradient sets, palettes, fonts, and the current theme's images, sounds, music, cursors and fonts.
+- `--dir-NAME` — print one of those folders as a bare path, e.g. `cd $(DRAW --dir-theme-sounds)` or `ls $(DRAW --dir-crash-logs)`. Names: `cfg data cache crash-logs templates brushes patterns gradients palettes fonts theme theme-images theme-sounds theme-music theme-cursors theme-fonts`.
+
+`DRAW --help` is colored in a terminal (plain when piped, with `--no-color`, or when `NO_COLOR` is set). If `ASSETS/DRAW.ans` exists, the ANSI-art logo in it is printed above the help.
 
 <div class="page-break"></div>
 
