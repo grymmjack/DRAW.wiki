@@ -21,3 +21,4 @@
 - [[19 - Tips]]
 - [[20 - Appendix]]
 - [[21 - Ai Generation]]
+- [[22 - Workspaces Capture]]
