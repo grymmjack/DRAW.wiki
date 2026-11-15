@@ -6,7 +6,7 @@
 
 ### A pixel art editor written in QB64-PE — that exports your artwork as QB64 source code.
 
-**Version 2.7.0** · Manual revision 2026-11-06
+**Version 2.7.0** · Manual revision 2026-11-15
 
 By Rick Christy ([grymmjack](https://github.com/grymmjack)) · [github.com/grymmjack/DRAW](https://github.com/grymmjack/DRAW) · MIT License
 
@@ -33,7 +33,7 @@ By Rick Christy ([grymmjack](https://github.com/grymmjack)) · [github.com/grymm
 2. **[Ch. 02  🖌️ Core Drawing Fundamentals](02%20-%20Drawing%20Fundamentals)**  
     Brush, dot, lines, shapes, polygons, fills, spray and eraser.
 3. **[Ch. 03  🎨 Color & Palette Mastery](03%20-%20Color%20Palette)**  
-    FG/BG, color picker, mixer, 56 built-in palettes, palette ops, color cycling.
+    FG/BG, color picker, mixer, 56 built-in palettes, the Swatches panel, palette ops, color cycling.
 4. **[Ch. 04  📚 Layer System Deep Dive](04%20-%20Layers)**  
     64 layers, opacity, 19 blend modes, groups, symbols.
 5. **[Ch. 05  ✂️ Selection & Clipboard](05%20-%20Selection%20Clipboard)**  
