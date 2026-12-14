@@ -6,7 +6,7 @@
 
 ### An art editor written in QB64-PE — that exports your artwork as QB64 source code.
 
-**Version 3.0.0** · Manual revision 2026-12-13
+**Version 3.0.0** · Manual revision 2026-12-14
 
 By Rick Christy ([grymmjack](https://github.com/grymmjack)) · [github.com/grymmjack/DRAW](https://github.com/grymmjack/DRAW) · MIT License
 
@@ -73,6 +73,8 @@ By Rick Christy ([grymmjack](https://github.com/grymmjack)) · [github.com/grymm
     Optional and off by default. External generators, prompts, styles, batches.
 22. **[Ch. 22  🧰 Workspaces & Screenshot Annotation](22%20-%20Workspaces%20Capture)**  
     Layout presets (panels, toolbox, menus, keys), the configurator, Capture Screen and the Annotate tools.
+23. **[Ch. 23  🧩 Code Layers](23%20-%20Code%20Layers)**  
+    Layers drawn by QB64-PE programs: writing one, directives, the values DRAW passes, refresh, saving, trust, Settings > CODE.
 
 </div>
 
@@ -113,7 +115,7 @@ You can read it cover-to-cover, jump to any chapter from the [Table of Contents]
 docs/
 ├── MANUAL.md            ← this cover + master TOC
 └── MANUAL/
-    ├── 01-introduction.md       … 22-workspaces-capture.md
+    ├── 01-introduction.md       … 23-code-layers.md
     ├── SCREENSHOTS.md   ← capture checklist for missing visuals
     └── images/          ← captured screenshots + placeholder.svg
 ```
