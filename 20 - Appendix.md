@@ -112,6 +112,10 @@ The complete, always-up-to-date list of keyboard **and mouse** shortcuts lives i
 | Action | Shortcut |
 | --- | --- |
 | Undo / Redo | `Ctrl+Z` / `Ctrl+Y` |
+| History palette (show / hide) | View > Panels > History |
+| Clear History | Edit > Clear History... |
+| Actions palette (show / hide) | View > Panels > Actions |
+| Record / Stop / Play an action | Actions palette REC / STOP / PLAY (or the command palette: *Actions: ...*) |
 | Clear (selection or layer) | `Delete` or `Ctrl+E` |
 | Fill FG / BG | `Backspace` / `Shift+Backspace` |
 
@@ -126,7 +130,7 @@ The complete, always-up-to-date list of keyboard **and mouse** shortcuts lives i
 | Cycle geometry | `Ctrl+'` |
 | Cycle symmetry | `F7` |
 
-### Swatches panel (View → Swatches; keys with the pointer over the panel)
+### Swatches panel (View → Panels → Swatches; keys with the pointer over the panel)
 
 | Action | Shortcut |
 | --- | --- |
@@ -170,7 +174,9 @@ See [Ch. 21 — AI Image Generation](21%20-%20Ai%20Generation).
 | Workspace switcher | `Ctrl+Shift+W` |
 | Show what a workspace hid / hide it again | `Shift+F11` (inside a workspace) |
 | Move a panel (new column / stack / tab / float) | Drag its handle (title strip, layers header, top-edge grip) |
-| Panel menu: Move to Left/Right, Collapse, Float / Dock Back, Scale (floating-panel family), Reset Arrangement | Right-click a handle |
+| Panel menu: Move to Left/Right, Collapse, Float / Dock Back, Scale (floating-panel family), Reset Arrangement, Close | Right-click a handle |
+| Close a panel | Click its [x] (floating title / grip, tabbed strip) or its menu's Close |
+| Pen Control presets: pick / Save / Rename / Delete / Open Presets Folder | Right-click the Pen Control panel |
 | Collapse / expand a slot | Click its chevron, or double-click its title; click a collapsed title to open it |
 | Dock a floating window | Drag its title bar onto a dock target |
 | Capture Screen | `Ctrl+Shift+P` (or `DRAW --capture`) |

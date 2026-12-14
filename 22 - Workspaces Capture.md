@@ -25,7 +25,8 @@ only remembers *which* workspace you were in, so it reopens there.
 
 | Workspace | What it is |
 | --- | --- |
-| **Default** | The stock panel layout. No overlay. Always there; can't be deleted. Moving or resizing panels in it starts a workspace of your own (see below). |
+| **Default** | The stock layout DRAW starts in (file `default-2.workspace`, once called Default 2): the workflow buttons, a 4-column toolbox (with MyPaint, Capture Screen, New from AI and Anti-Aliasing buttons), organizer and Drawer on the left with the edit bar beside them; Layers and the advanced bar on the right; Tool Options and the Text Bar on top. **Leave Workspace** comes back here. |
+| *(plain Default)* | The no-overlay base every workspace builds on (`BASED_ON=default`), not listed. `WORKSPACE_HOME=default` in `DRAW.cfg` lists it as **Default** again and makes it home (the workspace above is then **Default 2**). Moving or resizing panels in it starts a workspace of your own (see below). |
 | **Simple** | Everyday drawing: a 2-column toolbox of 10 tools, File / Edit / View / Help menus, no advanced bar or power panels. |
 | **Animate** | Frame-by-frame animation: the lightbox (strip, transport bar, the frames before and after side by side) with onion skin and the frame grid, and the Animation panel; the character map, 3D color space and browser are put away. On a picture without frames, `Num +` makes frames and the lightbox opens on them. |
 | **Sprite** | One sprite or a short loop: the Preview (showing the current frame), the Animation panel, the Drawer and Swatches; the frame grid on, no lightbox or onion skin; the Brush; no EFFECTS / AUDIO menus. |
@@ -33,11 +34,15 @@ only remembers *which* workspace you were in, so it reopens there.
 | **Annotate** | Screenshot markup: a 1-column annotation toolbox docked left, a trimmed edit bar, the palette strip, single-key annotation tools, Rect in red, zoomed to fit. Capture Screen lands here. |
 | **Photoshop** | Toolbox, organizer and Drawer on the left with the edit bar; Preview, Swatches and Layers stacked on the right; an 8-row color strip. |
 | **DPaint** | The other way round: toolbox, organizer and Swatches on the right; the workflow buttons, Preview and Layers on the left, the Drawer in a narrow column; an 8-row color strip. |
-| **Kitchen Sink** | Nearly every panel at once: Color Mixer, Advanced Color Picker, Pen Pressure, Animation, Swatches and Preview docked, the Browser in a band along the bottom. |
+| **Kitchen Sink** | Nearly every panel at once: Color Mixer, Advanced Color Picker, Pen Control, Animation, Swatches and Preview docked, the Browser in a row along the bottom. |
 | **Max Art** | The Kitchen Sink arrangement with only the drawing panels showing (toolbox, organizer, Drawer, Layers, both bars), for the most canvas; an 8-row color strip. |
 | **Panel Floats** | Every panel floating: no docks at all. |
 | **GJ** | Toolbox and edit bar on the left, everything else docked on the right in tabbed stacks: color panels (Mixer, Advanced Picker, 3D Color Space), Pen / Animation, Swatches, Drawer, Preview, Layers. |
-| **Default 2** | The classic layout from the dock keys with a 4-column toolbox; a starting point to make your own. |
+| **GRAFX2** | A left column of Color Mixer, Advanced Color Picker and the Browser (thumbnails), the 3D Color Space beside it; Animation, Layers and Preview on the right; the edit / advanced bars and workflow buttons along the bottom over a row of toolbox, organizer, Swatches and Drawer, Pen Control under them; the lightbox in 3 panes with the X-sheet. |
+| **GRAFX2 Tall** | GRAFX2 with taller rows: Animation, Pen Control and the two color pickers (tabbed) on the left with a Browser column and the 3D Color Space; Layers on the right; a tall bottom row of toolbox, organizer, Swatches (VGA), Drawer and Preview; one big lightbox pane with a tall X-sheet. Layout locked. |
+| **Tablet** | Big targets for a pen: the color strip at the top with the toolbox and organizer in a row under it; workflow buttons, Swatches, Advanced Color Picker and Preview on the left; Animation and Layers on the right; Pen Control, the Drawer and the Browser in rows along the bottom. |
+| **VH** | Organizer, toolbox and Swatches in a row along the top; a left column of workflow buttons, Animation, Pen Control, Drawer and 3D Color Space, the advanced bar and a Browser column; Layers and the edit bar on the right; Preview, Advanced Color Picker and Color Mixer in a row along the bottom. Layout locked. |
+| **Only Menu** | The Tablet arrangement (an earlier save of it) with the Scene / DPaint / Photoshop workflow buttons. |
 
 ### Switching
 
@@ -48,6 +53,7 @@ only remembers *which* workspace you were in, so it reopens there.
 | **Command palette** (`Ctrl+P` / `?`) | Type `Workspace:` |
 | **`[WS: name]` badge** | At the right end of the status bar; click it to open the switcher |
 | `DRAW --workspace annotate shot.png` | Start in a workspace **for this run only** (not remembered) |
+| `DRAW --textmode petscii` | A new text-art page (`ansi`, `ascii`, `petscii` or `pet`) in the **TEXTMODE** workspace (TEXTMODE panel, character map, layers, Preview; `Ctrl+Shift+F12` switches to it and back) |
 | `DRAW --workspaces` | List the workspaces (the remembered one is starred) and exit |
 | **Workflow buttons** | The labelled buttons above the toolbox (below) |
 
@@ -71,7 +77,7 @@ while you are in it. Click the lit one again to go back to Default.
 Like any panel you can drag it by its handle to another column or edge, float
 it, or give it its own **Scale**. The buttons fill the width they get: as many
 labelled columns as fit, and in a column one button wide each button shows
-only its workspace's first letter. It hides with the toolbox (Tab).
+only its workspace's first letter - rest the pointer on a button and its tooltip names the workspace, its hotkey and what it is for. It hides with the toolbox (Tab).
 
 Right-click a button to change the buttons:
 - pick the workspace it opens (every workspace is listed, yours too);
@@ -115,14 +121,14 @@ Everything in the toolbox column follows its width:
 ### Moving, stacking, tabbing and floating panels
 
 Every panel can be arranged by hand, the way Photoshop, GIMP or Krita allow:
-the toolbox, organizer, drawer, layers, edit bar, advanced bar and character
-map, and the Preview, Color Mixer, Advanced Color Picker, 3D Color Space, Pen
+the toolbox, organizer, drawer, layers, edit bar, advanced bar, PANELS bar, I/O
+bar and character map, and the Preview, Color Mixer, Advanced Color Picker, 3D Color Space, Pen
 Pressure and Browser windows.
 
 **The handle** is what you grab:
 - a panel with a title strip (a tab, a collapsed slot, a docked window): the strip;
 - the layers panel: its header;
-- a floating edit bar or advanced bar: the slim grip strip on top (they are too narrow for a title);
+- a floating edit bar, advanced bar, PANELS bar or I/O bar: the slim grip strip on top (they are too narrow for a title);
 - the toolbox, organizer, drawer and bars, which have no title: hover the panel's
   **top edge** and a thin grip appears.
 
@@ -140,16 +146,58 @@ Pressure and Browser windows.
 | **Click a collapsed title** | Opens it again (click one of its tabs to open on that tab) |
 | **Double-click a floating panel's title** | Docks it back where it was |
 | **Drag a floating panel's right or bottom edge, or its corner** | Resizes it; a bar adds icon columns as it gets wider |
-| **Right-click a handle** | Move to Left Edge / Move to Right Edge, Collapse to Title / Expand, Float / Dock Back, Reset Arrangement, and Scale (Auto or 1×–4×) on the Animation, Color Mixer, color picker, 3D Color Space, Pen Pressure and Swatches panels |
+| **Right-click a handle** | Move to Left Edge / Move to Right Edge, Dock Along the Top / Bottom, Collapse to Title / Expand, Float / Dock Back, Reset Arrangement, and Scale (Auto or 1×–8×) on the Animation, Color Mixer, color picker, 3D Color Space, Pen Control, Swatches and Text Bar panels; **Close** on every panel but the Text Bar |
+| **Click a panel's [x]** | Closes it: a floating panel has one at the right end of its title bar or grip, a tabbed or collapsed slot at the end of its title strip (it closes the tab showing). It turns red under the pointer, like the Color Mixer's. **View → Panels** brings any panel back (Organizer and Drawer are there for that too) |
 
-**The Browser can also dock along the top or bottom** of the canvas area (the one
-exception to left/right docking): drag its title bar to the top or bottom of
-the canvas and a full-width band appears. Drag the band's inner edge to make it
-taller or shorter; the canvas re-centres in the room left. Its right-click menu
-has *Dock Along the Top* / *Dock Along the Bottom*.
+**Top and bottom docks.** Any panel can also dock in a **row** along the top
+of the canvas area (under the menu bar) or along the bottom (above the color
+strip): the toolbox, edit bar, advanced bar, PANELS and I/O bars, organizer,
+drawer, layers, Swatches, Browser, Preview and the other windows. A row is a column turned
+sideways: its panels sit side by side, the toolbox and bars reflow to the
+row's height (the bars lay their buttons out sideways in one even grid -
+unless the bar's **SHOW DIVIDERS** / **SHOW GAPS** is on, see Customize
+Toolbars), the
+organizer keeps to the row's height too (when its widget stacks are too tall,
+their bottom widgets move into a little grid to the right; in a row one button
+high it lies flat, with Opacity and Brush Size turned on their side), and the
+drawer's bins run across it. The **Advanced Color Picker** and the **Color
+Mixer** lie sideways in a row: the wheel or color field shrinks to the row's
+height, with the quantize slider still under the wheel; the gear and a small
+triangle that opens VARIATIONS sit just right of the wheel, and the shade rows
+fill even columns beyond it (the Color Mixer's MORE is a small triangle in its
+title bar). A row beside the toolbox stays as tall as the toolbox. Opening
+VARIATIONS or MORE makes the panel wider; short of room, the mixer leaves out
+the rows that don't fit. `Ctrl`+wheel over the picker makes its ring thinner
+(and the triangle inside bigger) or thicker — also Settings → Panels → **Ring
+Thickness %**. The **Character Map** in a row widens its grid into the room
+the row gives it, as many whole cells a line as fit. **Fit to window**
+(double-click the Hand) fits the canvas between the rows.
+
+Panels in a row can be tiny: hold `Alt` over any panel or window to see the
+loupe magnify what's under the pointer, `Alt`+click to pick that color as FG
+(right-click: BG), and keep the button down to drag-pick.
+
+| Do this | And |
+| --- | --- |
+| **Right-click a handle → Dock Along the Top / Dock Along the Bottom** | The panel joins the innermost row on that side (or starts one) |
+| **Drag a handle to the top or bottom edge of the canvas area** | A new row there (*new row along the top / bottom*) |
+| …drop on the **left or right third** of a panel in a row | It goes **beside** that panel |
+| …drop on the **middle** of a panel in a row | It becomes a tab next to it |
+| …drop on a row's **outer or inner edge** | A new row before / after that one: rows stack |
+| **Drag a row's inner edge** (the canvas side) | Makes the row taller or shorter; the canvas re-centres in the room left |
+| **Drag a panel's right edge** in a row | Makes that panel wider or narrower along the row (never narrower than fits the row's height); saved with the arrangement |
+| **Double-click a panel's right edge** in a row | Back to its own width |
+| **`Ctrl`+wheel** over the Drawer's bins in a row | Zooms the bins: more, smaller rows of bins in the row's height, or fewer, bigger ones |
+
+How wide the rows are is a setting: **Settings → Panels → Docks → Top/Bottom
+Docks**: *Between Side Docks* (the default: the rows fill the space between the
+left and right columns) or *Full Width* (the rows span the window and the side
+columns sit between them). Rows are saved with your arrangement and in
+workspaces, like the columns. On a small window the innermost rows hide first
+so the canvas keeps some room.
 
 The floating windows (Preview, Color Mixer, Advanced Color Picker, 3D Color
-Space, Pen Pressure, Browser) keep their own title bar. **Drag the title bar
+Space, Pen Control, Browser) keep their own title bar. **Drag the title bar
 onto a dock target** to dock one; docked, its title bar is the handle, and
 dropping it anywhere off the docks floats it again at its old size.
 
@@ -163,7 +211,7 @@ of another one. Turn it off to move floating panels freely.
 A floating toolbox or drawer stops growing once its buttons or bins all show,
 so no empty space is left beside or under them.
 
-**Lock Layout** (View → Lock Layout, `Ctrl+Shift+L`) freezes the whole
+**Lock Workspace** (View → Workspace → Lock Workspace, `Ctrl+Shift+L`) freezes the whole
 arrangement, so a shaky pen can't drag, dock or resize a panel by accident.
 Clicks, tabs and buttons still work.
 
@@ -221,7 +269,7 @@ you use the mouse, a key or the command palette:
 - each panel's Scale and zoom (Ctrl+wheel over the Drawer bins, the Preview,
   the X-sheet, the 3D view, the Browser's thumbnails), its columns or view,
   and the choices in its menus. That includes the color strip's size menu,
-  the Swatches panel's set and options, the Pen Pressure settings, the
+  the Swatches panel's set and options, the Pen Control settings, the
   workflow buttons and the lightbox. Each workspace has its own workflow
   buttons, so the bar can change when you switch.
 
@@ -278,13 +326,13 @@ since it means "no overlay": DUPLICATE it to start one of your own.
 ### Customizing toolbars
 
 **View → Customize Toolbars…** (also in the command palette, or right-click the
-toolbox / edit bar / advanced bar handle → **Customize Buttons…**) opens a
-floating window for changing what the toolbox and the two bars show, in any
-order:
+toolbox / edit bar / advanced bar / PANELS bar / I/O bar handle → **Customize
+Buttons…**) opens a floating window for changing what the toolbox and the four
+bars show, in any order:
 
 | Part | What it does |
 | --- | --- |
-| **Tabs** | **Toolbox**, **Edit Bar**, **Advanced Bar**: the panel you are editing |
+| **Tabs** | **Toolbox**, **Edit Bar**, **Advanced Bar**, **PANELS**, **I/O**: the panel you are editing |
 | **Available** (left) | Every tool and command not on that panel yet: the toolbox tools, then the commands by category, then menu commands. Type in **Search…** to filter it. |
 | **On the …** (right) | The panel's buttons, in order. Click one to select it. |
 | **→** | Add the selected Available item after the selected button (or at the end) |
@@ -293,6 +341,9 @@ order:
 | **+ DIV** | Insert a divider after the selection: the next button starts a new row |
 | **+ GAP** | Insert an empty cell |
 | **RESET** | Put the panel's default buttons back |
+| **DIVIDER − / +** | The space a divider takes on this panel, 0-16 px. **AUTO** (the start) is the theme's size on a bar; in the toolbox a divider then only starts a new row |
+| **SHOW DIVIDERS** | Draw a line in each divider's space. A bar docked in a top or bottom row then also breaks at its dividers: each group gets its own icon columns with a line between them (off, the row bar is one even grid) |
+| **SHOW GAPS** | Draw a dotted outline round each empty cell (gap), so you can see where they are. In a top or bottom row a bar's gaps then take a cell too (off, they are left out there) |
 | **COLUMNS − / +** | The panel's columns (toolbox 1-8, bars 1-4) |
 | **DONE** | Close the window (changes are already saved) |
 
@@ -330,18 +381,39 @@ Close the window and the buttons work normally again.
 
 Switching back to Default puts the stock toolbox and bars back.
 
+**The same buttons in every workspace.** View → Workspace → **Same Buttons in
+Every Workspace** (also in the command palette) takes the toolbox, edit bar,
+advanced bar, PANELS bar and I/O bar buttons on screen now and shows them in every workspace and in
+Default. Only which buttons there are and their order are shared. Each
+workspace keeps its own columns, scale, size and docking. While it is on,
+Customize Toolbars shows **SAVES TO: EVERY WORKSPACE**. Your button changes
+are saved into `DRAW.cfg` (`TOOLBOX_BUTTONS`, `EDIT_BAR_ORDER`,
+`ADV_BAR_ORDER`, `PANELS_BAR_ORDER`, `IO_BAR_ORDER`) for all workspaces, and a column change still goes into the
+workspace. Turn it off and each workspace shows its own buttons again. The
+shared lists stay in `DRAW.cfg` for next time, but turning it back on takes
+the buttons on screen at that moment.
+
+A workspace built around special buttons can opt out: View → **Keep This
+Workspace's Own Buttons** (a checkmark; it saves `OWN_BUTTONS=TRUE` into the
+workspace's `[TOOLBOX]`). It then shows its own buttons (or the stock ones if
+it names none) while every other workspace shows the shared set, and
+Customize Toolbars saves into it as usual. Annotate comes opted out, so its
+markup tools stay.
+
 ### Workspace files
 
 Workspaces are plain `.workspace` text files, INI style:
 - **Built-ins:** `ASSETS/WORKSPACES/`.
 - **Yours:** the folder `DRAW --dir-workspaces` prints, also reachable from View → Workspace → Open Workspaces Folder. A file of yours with a built-in's name replaces it.
 - After editing by hand, use **Reload Workspaces**.
+- **HOTKEY=** gives a workspace a key of its own: it switches to that workspace from any other one, and pressed again it goes back to the workspace you came from - one key toggles it on and off. It works while you type in a TEXTMODE layer too. Use Ctrl and / or Alt with a key (`ctrl+shift+f12`, `alt+t`, `ctrl+pagedown`), or an F-key alone (`f9`); a plain or Shift+ letter is refused (it is typing). The key shows beside the workspace in View > Workspace and the command palette. It is the workspace's own: a workspace BASED_ON it does not get it, and when two workspaces name the same key the first in the list keeps it. A key DRAW already uses goes to the workspace. Set it in Configure Workspaces > Options > HOTKEY, which says what the key reads as and what else uses it.
 
 ```ini
 [WORKSPACE]
 NAME=Annotate
 DESCRIPTION=Mark up screenshots
 SHORT=ANNOTATE           ; the workflow button's label (optional)
+HOTKEY=ctrl+shift+f12    ; switch to it from anywhere; pressed again goes back (optional)
 BASED_ON=default          ; inherit another workspace, override only what you list
 
 [CHROME]                  ; SHOW | HIDE | KEEP
@@ -357,6 +429,8 @@ COLUMNS=2                 ; 1-8; more are added when the buttons don't fit the h
 BUTTONS=move,marquee,rect,|,ellipse,line,text,picker,crop,undo,cmd:701   ; - = empty cell, | = new row,
                           ; bar names and cmd:<action id> put commands in the toolbox
 ICON.crop=my-crop.png     ; theme TOOLBOX folder, a path, or your workspaces folder
+OWN_BUTTONS=TRUE          ; keep this workspace's own toolbox / edit bar / advanced bar buttons
+                          ; even with View > Workspace > Same Buttons in Every Workspace on
 
 [MENUS]
 ROOTS=FILE,EDIT,VIEW,IMAGE,HELP
@@ -364,11 +438,20 @@ HIDE_ITEMS=209,NEW WINDOW ; action ids or labels
 
 [EDIT_BAR]
 ORDER=undo,redo,|,brush,eraser,cmd:701   ; the buttons in this order: bar names, toolbox
-                          ; names (tools), cmd:<action id> (any command), | divider, - gap
+                          ; names (tools), cmd:<action id> (any command),
+                          ; ws:<workspace id> (switch to a workspace), | divider, - gap
 COLUMNS=2                 ; icon columns, 1-4
+DIVIDER_SIZE=6            ; px a divider takes, 0-16 (left out: the theme's size; the toolbox: none)
+SHOW_DIVIDERS=TRUE        ; a line in each divider's space
+SHOW_GAPS=TRUE            ; a dotted outline round each gap
+                          ; (the three work in every toolbar section: [TOOLBOX] too)
 
 [ADVANCED_BAR]
 BUTTONS=preview,grayscale ; the older form: only these, in the default order
+COLUMNS=1
+
+[PANELS_BAR]              ; the PANELS bar (View > Panels > PANELS Bar); [IO_BAR] the I/O bar
+ORDER=cmd:411,cmd:401,|,cmd:2700   ; same names as [EDIT_BAR] ORDER
 COLUMNS=1
 
 [ORGANIZER]

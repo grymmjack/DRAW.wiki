@@ -4,6 +4,37 @@
 
 ---
 
+## Tool Options
+
+**Tool Options** is the bar of settings for the tool in your hand. It sits in a row above the canvas and changes when you change tools. The space stays reserved, so picking a tool never moves the canvas. Turn it off with **View → Panels → Tool Options**.
+
+- **Sliders** take the same input everywhere: **drag** or **click** the track, turn the **wheel** over it (`Shift` = ×10), **double-click the value** to type one, and **middle-click** (or double-click the track) to reset it.
+- **Values stick.** What you set on the bar is what the next stroke or shape starts with. Keys pressed while you drag (arrow keys, digits) change only the shape you are drawing.
+- **Docking.** It is a normal dock panel. Drag its handle to a column on the left or right, a row along the top or bottom, or let it float. In a narrow place its controls wrap into more lines, and the bar is always exactly as tall as its lines. If it is ever given less height than it needs, turn the wheel over it (away from a slider) to scroll it. Right-click the handle for its own **Scale**.
+- **The text tool's options are the Text Bar.** It shows in the same place, moves with Tool Options and shares its Scale.
+
+| Tool | On the bar |
+| --- | --- |
+| Brush, Dot | SIZE (px), SHAPE (round / square / `/` / `\`), SOFT (round and slant nibs), OPACITY, PIXEL PERFECT / AA, SYMMETRY (off / H / V / both). Brush also has **MIX** (the pigment mix brush) with SMUDGE / LENGTH / RADIUS, and **TILE** (pattern tile view, canvases up to 512×512). |
+| Eraser | The painting set, plus **ALL LAYERS**: erase every visible layer under the brush without holding `Shift`. With it on, `Shift` erases the current layer only. |
+| Spray | The painting set (AA reads AIRBRUSH), plus **SPREAD** and **DENSITY** (% of what the size gives), and **FLOW** with the airbrush. |
+| Line | The painting set, START / END caps (none / arrow / cube / dot), SPOKES, angle SNAP 15 / 30 / 45 / 90 / PIXEL (for `Ctrl+Shift`). |
+| Rectangle, Ellipse | The painting set, plus DIVIDE \| / DIVIDE − (rectangle) or SLICES / RINGS (ellipse). |
+| Polygon, Bezier | The painting set, angle SNAP, FINISH / CANCEL (polygon), HANDLES / COMMIT / CANCEL (bezier). |
+| Smart Shapes | The KIND chips (pick any of the ten shapes), **OUTLINE / FILLED** (right-drag draws the other one), then every option of that shape: polygon SIDES / DEPTH / SNAP / LOCK, pie SLICES / HOLE, RADIUS, tab FLAT side, pill ROUND / SEGMENTS, pac-man MOUTH / HOLE, dice D4–D30 with DEPTH / TILT / TURN and the LIGHT angle / height / power, bevel BEVEL / BORDER / INNER / OUTER, arrow STEM / HEAD / FLARE / THICK, 3D text THICK and DEPTH / TILT / TURN. |
+| Fill | SAMPLE: LAYER / MERGED / ALL LAYERS / REPLACE ALL. **TOLERANCE** (0 = exact colour) and **CONTIGUOUS** (off = every matching pixel on the layer). GRID CELL, ADJUST (Fill Adjust), and the gradient BLEND space (SRGB / OKLAB / LINEAR / PIGMENT). |
+| Picker | SAMPLE: MERGED / LAYER / REFERENCE, AREA 1 / 3×3 / 5×5 (the average of the pixels round the point), LOUPE zoom. |
+| MyPaint | SIZE (DRAW's brush size, or the brush's own when **SIZE = BRUSH** is off), OPAQUE, PRESSURE (the mouse's), TWIST, and buttons for the BRUSHES palette and the full SETTINGS panel. |
+| Move | FLIP H / V, ROTATE CCW / CW, SCALE 50% / 2X — the selection, or the layer. While a **transform** is up (any tool): APPLY / CANCEL. |
+| Crop | W / H of the crop box, APPLY / CANCEL, TRIM (to the artwork), WHOLE IMAGE (box the whole canvas). |
+| Zoom, Pan | ZOOM − / +, 100%, FIT, CENTER. |
+| Marquee, Lasso, Polygon Lasso, Magic Wand | The selection options — see Ch. 05, *Tool Options (the Selection Bar)*. |
+| Text | The Text Bar — see Ch. 07. |
+
+The values that belong to your setup (fill sample / tolerance / contiguous, spray spread / density / flow, picker sample / area, the snap angles, the selection options) are saved in `DRAW.cfg`. The shapes' values last for the session.
+
+---
+
 ## Brush, Dot & Freehand Drawing
 
 > 🎯 **Goal:** Master basic freehand pixel drawing.
@@ -26,7 +57,7 @@ The Organizer widget on the left contains **four brush size presets** (1, 3, 5, 
 <div class="page-break"></div>
 
 > 🎨 **Try it — your first 16×16 sprite**
-> 1. `Ctrl+N` for a new canvas at 16×16 pixels.
+> 1. `Ctrl+N`, then double-click the **16×16** tile in the NEW IMAGE dialog.
 > 2. Press `D` for the Dot tool, set size to 1 with `[`.
 > 3. Sketch out the silhouette of a simple character.
 > 4. Switch to `B` (Brush), increase to size 2, and fill the larger regions.
@@ -38,9 +69,11 @@ The Organizer widget on the left contains **four brush size presets** (1, 3, 5, 
 
 ### Pen Tablets & Pressure
 
-DRAW reads **pen pressure** from a drawing tablet: Wacom, Huion, XP-Pen and Surface Pen are all supported, plus a Force Touch trackpad on a Mac. Pressure can change the Brush and Eraser **size** and **opacity**, and how much paint the mix brush lays down. It changes smoothly within a single stroke. A mouse is never affected.
+DRAW reads **pen pressure** from a drawing tablet: Wacom, Huion, XP-Pen and Surface Pen are all supported, plus a Force Touch trackpad on a Mac. Pressure can change the Brush and Eraser **size** and **opacity**, and how much paint the mix brush lays down. It changes smoothly within a single stroke. A mouse is not affected - unless you turn on **Mouse Pressure** (below), which gives the mouse a made-up pressure.
 
-**View → Pen Pressure** opens a small panel with everything in one place:
+**View → Panels → Pen Control** opens a small panel with everything in one place, on four tabs: **PRESSURE** (below), **SMOOTHING** and **SPEED** (see *Stroke Smoothing* further down), and **MOUSE** (see *Mouse Pressure*). The panel remembers the tab you left it on.
+
+On the **PRESSURE** tab:
 - **Live meter:** shows how hard you're pressing.
 - **Size, Opacity, Mix Paint:** each has a checkbox and a **LIGHT** slider, which is the value at the lightest touch. Full pressure always gives 100%.
 - **Curve slider:** shapes the response; 1.00 is linear.
@@ -49,19 +82,105 @@ DRAW reads **pen pressure** from a drawing tablet: Wacom, Huion, XP-Pen and Surf
 
 Opacity by pressure shows live as you draw. Going over the same spot again never builds the paint up past the strongest pressure you used there.
 
+With **Antialias** on and a round brush, a pen stroke sizes smoothly through every width - 1, 2, 3, 4 px and the fractions between - instead of jumping between odd sizes, and thin parts of the stroke (down to 1px) stay soft-edged. Overlapping parts of one stroke never darken each other. With Antialias off, pen strokes stay crisp whole-pixel circles.
+
+Mouse strokes get the same treatment: with **Antialias** on and a round brush, a stroke keeps soft edges however much it overlaps itself. It follows the pointer's exact position between pixels (at a display scale of 2 or more, and when zoomed in), and its path rounds off the one-pixel steps of slow movement. Thick lines from the Line, Rectangle, Polygon, Bezier and smart-shape tools are drawn as one smooth shape, and soft edges on a transparent layer no longer turn dark. Curves - thick Ellipse outlines, Bezier curves and smart-shape arcs - follow their exact path rather than the nearest whole pixels, so their edges stay smooth instead of stepping.
+
+With **Antialias** on, **Edit > Transform** (Scale, Rotate, Shear, Distort, Perspective) resamples smoothly (bicubic) instead of picking the nearest pixel, so rotated and scaled art keeps soft, even edges; shrinking averages the pixels it covers. While you drag a handle the preview uses the quick nearest-pixel version and sharpens when you let go. With Antialias off, transforms stay pixel-exact for pixel art.
+
+Rounded smart shapes (rounded rectangle, tab, pill, Pac-Man) follow their exact curves with **Antialias** on, solid dice and 3D text get smooth face edges, and the divider lines of the Rectangle and Ellipse tools (and the Line tool's spokes) are drawn with your brush size and softened like the outline. Zoomed out below 100%, the canvas view averages the pixels each screen pixel covers, so thin lines and fine detail stay visible instead of breaking up. The Advanced Color Picker's hue ring, triangle and markers are always drawn smooth.
+
 - **Setup.** Install the tablet maker's driver.
   - **Windows:** leave **Windows Ink** turned on in the driver's pen settings.
   - **macOS:** keep the driver's tablet app running in the menu bar.
   - **Linux:** most tablets work without any setup, and the maker's driver works too.
-- **Settings → General → Pen Tablet:**
+- **Settings → Pen Control → Pen Tablet:**
   - **Pen Pressure** turns the feature on or off.
   - **Pressure Sets Brush Size** controls whether pressure changes the size. It applies to brushes bigger than 1px; a 1px pencil stays 1px.
   - **Lightest Touch Size %** is the size at the lightest touch (default 20% of the brush).
-  - **Pressure Curve** sets how pressure maps to size, opacity and paint.
-  - **Tip Threshold %** is the pressure the pen needs before it draws (default 3%). 100 is linear, lower makes light touches count more, and higher means you press harder.
+  - **Pressure Curve** sets how pressure maps to size, opacity and paint. 100 is linear, lower makes light touches count more, and higher means you press harder.
+  - **Tip Threshold %** is the pressure the pen needs before it draws (default 3%).
   - **Pressure Sets Opacity** and **Lightest Touch Opacity %** (default 10%): a light touch paints faintly. Off by default.
   - **Pressure Sets Mix Paint** and **Lightest Touch Paint %**: with the mix brush, a light touch smears and full pressure lays paint.
 - **Export.** Pressure-varied strokes export to BAS/QB64 as pixels.
+
+### Mouse Pressure (No Tablet Needed)
+
+No tablet? The **MOUSE** tab of Pen Control makes up a pressure from what the mouse is doing, so mouse strokes go thick and thin, fade, or come to a point. The made-up pressure goes through everything a pen's does: Size / Opacity / Mix Paint by pressure and their LIGHT sliders, the curve, and MyPaint brushes. A pen keeps its own pressure. Turn on **Size** (or **Opacity**) on the PRESSURE tab to see it.
+
+Pick a mode:
+- **OFF:** mouse strokes draw at full pressure, as before.
+- **FIXED:** every stroke presses at **LEVEL %**. A light or heavy hand.
+- **SPEED:** slow strokes press hard and quick ones lightly, down to **LIGHT %** at **FAST** px a second. **SMOOTH** evens out the speed so the width doesn't flicker. **FAST = HEAVY** swaps it round. Good for inking: lines thin out where you flick them.
+- **WHEEL:** scroll the mouse wheel **while drawing**. Up presses harder, down lighter, **STEP %** a notch (hold `Shift` for four times that). Each stroke starts where the last one left off. While a stroke is in progress the wheel never zooms.
+
+**TAPER IN / OUT** (px; any mode) make a stroke grow from a point over its first pixels and end in one over its last. The end is redrawn when you let go - DRAW only knows where the stroke ends once the button comes up. MyPaint brushes take the taper in.
+
+The meter under the mode row shows the pressure of the stroke you're drawing. The same settings are on the Settings → Pen Control tab under **Mouse Pressure**, and **Pen Control: Next Mouse Expression Mode** (command palette, bindable) steps through the modes. Try the **Mouse Ink** example preset: speed pressure with tapered ends.
+
+The made-up pressure comes from `MOUSE_PRESSURE` in QB64_GJ_LIB, so other QB64-PE programs can use it too.
+
+### Stroke Smoothing
+
+Shaky hands, a jittery tablet or a fast flick can make lines wobble. Pen Control can steady the **Brush** and **Eraser** while you draw, in the spirit of Lazy Nezumi. Position smoothing works with a **mouse as well as a pen**.
+
+**SMOOTHING tab — Smooth Position.** Turn it on, pick a mode and set the **Amount**:
+
+| Mode | How it feels | Good for |
+|------|--------------|----------|
+| **String** (Pulled String) | The line hangs on a string *Amount* screen pixels long. It only moves when the pointer pulls it. | Slow, detailed work with sharp corners |
+| **Average** (Moving Average) | The line follows the average of where the pointer has been. | Curved lines, soft corners |
+| **EMA** (Exponential Moving Average) | Every movement pulls the line part of the way. | Massive smoothing, long curves |
+| **Inertia** | The line has a little weight and glides after the pointer. | Fast, flowy lines |
+
+- **Catch Up** (Average and EMA): when you stop moving or lift, the line keeps going until it reaches the pointer, so a stroke ends where you let go. Turn it off and the stroke stops where the smoothed line was.
+- **Guide Line** and **Guide Cursor:** while you draw, a line from the drawing point to the pointer and a ring at the drawing point show how far the line is trailing. Their color is set in Settings.
+- Shapes, fills and the Shift smart erase are not smoothed.
+
+**SMOOTHING tab — Smooth Pressure** (pen only). It tames line dynamics:
+- **Fixed:** constant pressure, set by *Amount* (%).
+- **Hold:** takes the pressure of the first few samples of a stroke, then holds it.
+- **Average / EMA:** smooths out flicker in the pressure.
+
+**SPEED tab — Speed Scaling** (pen only). It scales pressure by how fast the pen moves. That gives calligraphy-like strokes, thicker or fainter when you move fast:
+- **Slow** is the gain at rest and **Fast** the gain at the **Speed** (screen pixels a second) and above, with an S-curve between. A gain of 1.00 is the pressure as the pen gives it.
+- **Smooth** evens out the measured speed.
+- The graph plots speed against gain. After each stroke it marks that stroke's **average** speed (dashed) and **top** speed (red). While you draw, a dot shows the live speed. **NOW / AVG / TOP** give the same figures as numbers. Draw a few strokes at your natural pace, then set *Speed* around your top speed.
+
+**Tooltips.** Rest the pointer on any control of the Pen Control panel - a checkbox, a slider, each mode chip, the meter or a graph - for a tooltip that says what it does, how it behaves, and a **TRY:** example with values to start from. The same text shows on the Settings → Pen Control tab.
+
+**Presets.** Right-click the Pen Control panel (anywhere below its title) for **Pen Control Presets**: your saved presets (a tick marks the one your settings are now), then **Save Preset…** (name it; an existing name is replaced), **Rename Preset…** and **Delete Preset…** (they act on the ticked one), and **Open Presets Folder**. A preset holds every Pen Control setting - pressure, smoothing, speed scaling - so you can switch tablets or jobs in one click. They are plain text files (`<name>.pen`) in DRAW's data folder under `PEN-PRESETS`.
+
+All of these are also on the **Pen Control** tab of Settings (`Ctrl+,`), under Position Smoothing, Pressure Processing and Speed Scaling. The command palette has **Pen Control: Toggle Smoothing**, **Next Smoothing Mode**, **More / Less Smoothing** (±5), **Toggle Pressure Smoothing** and **Toggle Speed Scaling**, so you can bind them to keys.
+
+### Pen Control Guide: Example Presets
+
+DRAW ships eleven example presets. The first time you open the presets menu, they are copied into your `PEN-PRESETS` folder, next to your own. They are ordinary presets: apply one, tweak it, and **Save Preset…** under a new name. Delete or rename one and it stays that way - an example is only ever copied in once.
+
+| Preset | What it sets | Use it for |
+|--------|--------------|------------|
+| **Clean Inking** | String 30, Average pressure 20, Light size 15% | Crisp ink lines with sharp corners and tapered ends |
+| **Smooth Curves** | Average 45 + Catch Up, Average pressure 25 | Soft, even curves that still end where you lift |
+| **Long Sweeps** | EMA 70 + Catch Up, EMA pressure 40, Light size 10% | Hair, rope, long contour lines |
+| **Gesture Sketch** | Inertia 35, curve 0.80, opacity by pressure from 30% | Loose, flowing construction lines |
+| **Flick Strokes** | Speed scaling (slow 0.40, fast 2.20 at 700 px/s), String 12, curve 1.20 | A brush-pen feel: quick flicks swell bold, slow lines stay fine |
+| **Technical Pen** | Fixed pressure 70, String 20 | One even line weight every stroke |
+| **Even Hatching** | Hold pressure 20, Average 20 | Hatching where each line keeps the weight it landed with |
+| **Soft Shading** | Opacity by pressure from 5%, Light size 60%, curve 0.70, EMA 25 | Building up tone stroke by stroke |
+| **Mouse Lines** | String 45 | A mouse: turns a wobbly hand into clean lines |
+| **Mouse Ink** | Mouse pressure by speed (light 20% at 1100 px/s), taper in 14 / out 28 px, String 30, Light size 8% | A mouse that inks: thick-and-thin lines with pointed ends |
+| **Raw Pen** | The factory settings, every filter off | Back to plain pen input |
+
+**Try it - a five-minute tour.** Open **View → Panels → Pen Control**, pick the Brush (`B`) at about 8px, and on a scratch layer:
+
+1. **Raw Pen**, then draw a slow spiral. That is your hand as the tablet reads it.
+2. **Clean Inking**, the same spiral. The green guide line is the string: the brush only moves once you pull it taut, so the wobble is gone but corners stay sharp.
+3. **Smooth Curves**, then **Long Sweeps**: the same spiral gets rounder and lags further behind. With Catch Up on it still ends where you lift.
+4. **Gesture Sketch**: draw fast loops. The brush carries momentum and swings through the curves.
+5. **Technical Pen**: press lightly, then hard - the width doesn't change. Then **Even Hatching**: each hatch keeps the weight you put it down with.
+6. **Flick Strokes**: draw one slow line and one quick flick. On the **SPEED** tab, read **TOP** after your fastest stroke and move **SPEED** a little under it.
+
+Then make your own: start from the closest example, adjust it (each control's tooltip has a **TRY:** value), and save it as a preset.
 
 ## Lines, Rectangles & Ellipses
 
@@ -110,7 +229,7 @@ DRAW's flood fill is unusual in two ways:
 1. It supports **custom brushes as a tiled fill** — if you have a brush captured (Chapter 9), the fill is rendered as a seamless tiling of that brush rather than a flat color.
 2. It also honours the **paint mode** — set Pattern or Gradient mode (Chapter 9) and your fill becomes a dithered gradient or tiled pattern instead of a solid color.
 
-Press `F8` to enable **Fill Adjustment overlay**. Now when you fill using pattern mode or gradient mode, or with custom brushes in color mode (loaded from the bins), drag the canvas to reposition the tile origin, mouse-wheel for uniform scale, drag the L-handle for independent X/Y scaling, and drag the rotation handle (small arc) to rotate the tile. `Enter` applies, `Esc` cancels.
+Press `F8` to enable **Fill Adjustment overlay**. Now when you fill using pattern mode or gradient mode, or with custom brushes in color mode (loaded from the bins), drag the canvas to reposition the tile origin, mouse-wheel for uniform scale, drag the L-handle for independent X/Y scaling, and drag the rotation handle (small arc) to rotate the tile (hold `Ctrl` for 15° steps). `Enter` applies, `Esc` cancels. Tap `D` to dither the fill (any gradient: a pixel dither between its stop colors; a pattern or brush fill is thinned), `D`+wheel sets the amount (for a gradient, how wide the dithered band between two stops is), `D`+drag moves the pattern, `D`+`Shift`+`1`–`9` saves a preset and `D`+`1`–`9` recalls it.
 
 <div class="page-break"></div>
 
@@ -136,6 +255,8 @@ The **Eraser** (`E`, ![eraser](../../ASSETS/THEMES/DEFAULT/IMAGES/TOOLBOX/eraser
 - **Smart Erase** (`Shift` while erasing) operates on **all visible layers at once**, with per-layer history tracking so each layer's undo step is independent.
 
 The eraser uses your current brush size, shape, and even custom-brush stamp. The status bar shows `FG:TRN` to remind you transparent painting is active.
+
+**Any tool erases with a transparent color.** Click the status bar's **X** chip (left-click = FG, right-click = BG), and the brush, dot, spray, line, rectangle, ellipse, polygon, bezier, smart shapes, fill, text and custom brush all erase instead of painting, in gradient and pattern paint modes too. While you drag, the shape shows the transparency checkerboard where it will erase, and a custom brush's cursor shows its footprint as the checkerboard.
 
 > 💡 **Tip:** Combine the eraser with a layer's **Opacity Lock** (Chapter 4) to clean up overpaint while preserving the layer's silhouette.
 

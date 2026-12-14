@@ -268,6 +268,15 @@ Other ways to key:
 - The **X-sheet** shows a **LANES** row under a clip with keys: a diamond on each frame with
   a key, filled where the lane picked in the panel has one. Drag a diamond along the row to
   move that frame's keys to another frame.
+- The **arrow** before a clip's name on the X-sheet opens its **lane rows**: one per lane in
+  use, plotting the value along the frames with its eases, then **+ LANE**. Drag a key along
+  the row to retime it, up / down to change it; double-click to add a key or type a value;
+  right-click for the ease, the modulator and Remove Lane. A key can turn the modulator off,
+  make it one cycle (one-shot) or restart it until the next key, and **Modulator Envelope…**
+  (attack, decay, sustain, release) shapes it from each key; the line shows the real wave.
+  **Add Frequency Lane** / **Add Amplitude Lane** add a **~FREQ** / **~AMP** row under the lane
+  to key the modulator's period and amount over time (a shiver that speeds up, a wobble that
+  dies away).
 - **ANIM → Move Brush → Apply as Clip** makes the Move Brush's move a clip layer instead of
   stamping it: the brush (an AnimBrush's cels, or a plain brush) plays over the move's
   frames, with the move in its lanes - a straight path as two keys with the move's ease, a
@@ -281,6 +290,79 @@ VOLUME and PAN set each of the clip's sounds to the lane's value on the frame it
 (a sound keeps its level while it plays). Every lane is one `Ctrl+Z` per change, is saved
 in the `.draw` file, and is in the pixels that onion skin, playback, Bake and every export
 use.
+
+### Holds and lanes on any layer
+
+Two more things on the X-sheet work on **any** layer, not just clips:
+
+- **Per-layer holds** - drag a cell's right end along its row and that layer's drawing shows
+  for as many frames as you cover (the other layers keep animating); drag it back and the
+  frames let go are blank. Right-click a cell (or ANIM → **Hold for N Frames…** /
+  **Release Hold**) to type it.
+- **Keyframe lanes on pixel layers and groups** - the same lane rows as a clip's (X, Y,
+  SCALE X / Y, ROTATE, OPACITY, TINT, PIVOT X / Y), from the arrow before the layer's name.
+  A pixel layer also has **BLEND**: its blend mode per frame - right-click the row on a frame
+  and pick a mode; it holds until the next key.
+  **Effect lanes** - **BLUR** (radius), **PIXELATE** (block size), **INVERT** (0-100 %) and
+  **NOISE** (a grain, new every frame, or held from a key: **From This Key: Frozen Grain**) -
+  are under **+ LANE** too, on pixel layers and groups. They change how the layer looks on each
+  frame (after it is moved) in the canvas, playback and every export.
+  A group's lanes move every layer in it. The pixels never change: the canvas, the
+  lightbox, playback and every export show each frame through its lanes, clipped to the
+  frame.
+
+- **Select keys with a box** - drag on empty lane space (a crosshair) to box frames across
+  any lane rows, even several layers'. Drag inside the box to move those keys in time (hold
+  `Alt` to copy them); `Ctrl+C` / `Ctrl+X` / `Delete` copy, cut or delete them, and `Ctrl+V`
+  pastes them at the current frame - into the current layer's lanes of the same kind when
+  they came from one layer, so another layer can take the same motion. A copy adds a key at
+  each edge of the box, so the pasted stretch has the same curve you saw. `Esc` clears the
+  box. (Also ANIM → Copy / Cut / Paste / Delete Keys.)
+- **Layers on the X-sheet** - `Ctrl` / `Shift`+click layer names to select several (the
+  same selection as the Layers panel), then `Ctrl+Shift+G` to group them or `Ctrl+Shift+U` to
+  ungroup; drag a name up or down to move the layer, into or out of a group, in one undo step.
+- **Lane thumbnails** - a layer the lanes move shows, on its main X-sheet row, a thumbnail
+  at each frame a lane has a key, drawn through the lanes (what the canvas shows on that
+  frame), with the hold line running on between them. A group shows its layers together at
+  its own keys. Right-click the X-sheet's header → **Lane Thumbnails: Off / Keyframes /
+  Every Frame** (Every Frame: each frame the lanes change the layer), or Settings →
+  Animation.
+- **Keys show their ease** by shape: a diamond is LINEAR, `[>` EASE IN, `<]` EASE OUT, a
+  circle EASE IN-OUT, a square HOLD. Each lane has its own colour (Settings → Animation),
+  and the curves are drawn smooth.
+
+#### Recording: arm a layer and use your tools
+
+Click the **record dot** on a layer's X-sheet row (or left of its opacity bar in the Layers
+panel - shown on animations only), or right-click the layer → **ARM FOR RECORDING**. Red =
+armed; purple = not armed but keyed. On an armed layer, on the current frame:
+
+- the **Move tool** (drag or arrow nudges) keys **X / Y**;
+- **Transform → Scale / Rotate**, committed, keys **X / Y / SCALE / ROTATE**;
+- **Flip Horizontal / Vertical** (`Home` / `End`) keys a negative **SCALE X / Y**;
+- the **opacity** bar, slider, wheel or `1`-`0` keys **OPACITY**.
+
+The pixels never change, each gesture is one undo step, and the lane being changed shows a
+purple dot while its curve moves with you.
+
+In the **lightbox**, the current frame's pane shows the armed layer's **transform widget**: a
+box round its drawing with corner / edge handles (scale; `Shift` uniform), a knob (rotate;
+`Shift` 15°; `Ctrl` the angle snap from Settings - Snap Degrees, or the pixel-art angles) and a pivot crosshair, plus a bar with an **OPACITY** slider, a **TINT** chip
+(`Shift+click` = the FG colour; click = follow the FG colour through the Color Mixer) and a
+**TINT** slider. A tip shows old → new while you drag. `Ctrl+Alt+Shift+wheel` over it fades
+the widget; `Ctrl+Alt+Shift+middle-click` restores it.
+
+#### The LANES page of the Animation panel
+
+The **LANES** chip on the Animation panel's status row (on an animation, for any layer that
+can have lanes) swaps the frame rows for every lane of the current layer: its name (click to
+pick), a key button (add / remove the key on this frame; it shows the key's ease shape) and
+its value on this frame - click to type, drag up / down or wheel to change it, middle-click
+for its default. `<KEY` / `KEY>` jump between keyed frames, and **EASE** / **MOD** set the
+picked lane's ease and modulator. With it you can hide the X-sheet and still key everything.
+
+The full how-to, with every gesture and some recipes, is the field guide
+`docs/XSHEET-HOLDS-AND-LANES.md`.
 
 ### The AnimBrush pack and example scenes
 
@@ -389,6 +471,81 @@ DRAW finds the clips' sounds and the soundtrack there by name.
 
 <div class="page-break"></div>
 
+## MyPaint Brushes — Natural Media
+
+DRAW paints with **MyPaint's brush engine** (libmypaint 1.6.1, built in - nothing to install) and loads MyPaint's own `.myb` brush files: pencils, charcoal, inks, watercolours, smudge and blend brushes, airbrushes, knives. The brushes that come with MyPaint ship with DRAW, all seven sets (196 brushes, CC0 - free for any use): Classic, Deevad, Dieterle, Experimental, Kaerhon, Ramon and Tanda.
+
+### Picking a brush
+
+**Tools > MyPaint Brush** picks the tool and opens the **MyPaint Brushes** palette (also **View > Panels > MyPaint Brushes**). It is a dock panel like the others: it docks in a column on the right, floats, tabs, or docks along the top or bottom.
+
+- **`<` / `>`** (or the wheel over the top rows) step through the groups - MyPaint's own grouping, then **MY BRUSHES** (your own).
+- **Click a brush** to use it; that picks the MyPaint tool too. The brush in use has a coloured frame; the row above the grid names the brush under the pointer.
+- **The wheel over the grid** scrolls it.
+- The size shown at the right of the **LOAD / SAVE** row is the brush's base radius (before pressure and speed change it).
+
+### Painting
+
+Paint with the left button in the **FG** colour, the right button in the **BG** colour. It paints into the current layer, one undo step per stroke.
+
+- **A pen** gives the brush its pressure and tilt (after Pen Control's pressure curve). The mouse paints at half pressure, as in MyPaint - or at the **PRESSURE** you set in the MyPaint Brush Settings panel.
+- **`[` / `]`** make the brush smaller / bigger while the MyPaint tool is active (steps of 0.2 in MyPaint's log radius, about 22%). **MyPaint Brush: Reset Size** in the command palette (`?`) goes back to the size the brush was made at.
+- **Smudge and blend brushes** pick up the colours already in the layer.
+- It honours the **selection**: a feathered or antialiased selection fades the paint at its edges. It also honours the layer's **opacity lock** (the alpha stays).
+
+### MyPaint Brush Settings
+
+**View > Panels > MyPaint Brush Settings** opens a panel of sliders for the brush in use, the same ones MyPaint's Freehand tool options have. It docks like any panel (under the MyPaint Brushes palette by default). It floats, and it lays its sliders side by side when docked along the top or bottom.
+
+| Slider | What it changes |
+|---|---|
+| **SIZE** | The brush size, the same as `[` / `]` and the Brush Palette (the brush's radius over its own when Size From Brush Size is off) |
+| **OPAQUE** | How much paint each dab puts down (0..2) |
+| **SHARP** | The dab's edge, soft (0) to hard (1) |
+| **GAIN** | How strongly pen pressure acts (-1.8..1.8) |
+| **PIGMENT** | 1 mixes the colours like paint, 0 like light |
+| **SMOOTH** | The stroke lags behind the pointer, evening out shaky lines (0..10) |
+| **PRESSURE** | The pressure the **mouse** paints with, % (a pen uses its own) |
+| **TWIST** | The pen's barrel rotation in degrees, for the brushes that read it |
+
+OPAQUE to SMOOTH change the loaded brush only: picking another brush brings back its own values. **RESET** puts every slider back to the brush as it was made. **SAVE** keeps the brush with your values in **MY BRUSHES**.
+
+Every slider in DRAW takes the same mouse controls: **the wheel** moves it 1 (**Shift**: 10), **a middle-click** or **a double-click** on it resets it, and **a double-click on its value** lets you type one.
+
+### Loading and saving brushes
+
+- **LOAD** (or **Tools > Load MyPaint Brush...**) opens any `.myb` file, for example a brush pack downloaded for MyPaint.
+- **SAVE** (or **Tools > Save MyPaint Brush...**) writes the brush as it is now - its size included - into **MY BRUSHES**. DRAW paints a preview thumbnail for it (`<name>_prev.png` beside it), the way MyPaint's own brushes have one.
+- **Your brushes live in** `MYPAINT-BRUSHES/` in DRAW's data folder (`./DRAW.run --dir-data` prints it). Any `.myb` you copy there shows up in MY BRUSHES.
+
+### Settings (DRAW.cfg `[MYPAINT]`)
+
+| Key | What it does |
+|---|---|
+| `MYPAINT_BRUSH` | The `.myb` in use (empty: Classic / pencil) |
+| `MYPAINT_SIZE_FROM_BRUSH` | `TRUE` (default): the MyPaint brush is DRAW's brush size (its diameter, 1–101 px). `FALSE`: each brush keeps its own size (command *MyPaint Brush: Size From Brush Size*) |
+| `MYPAINT_SIZE` | With `MYPAINT_SIZE_FROM_BRUSH=FALSE`: size offset in tenths of a log step, -40..40 (`[` / `]`) |
+| `MYPAINT_PANEL` | The palette shows |
+| `MYPAINT_SET` | The group the palette shows |
+| `MYPAINT_CELL` | Thumbnail size in px, 24..128 |
+| `MYPAINT_SETTINGS` | The MyPaint Brush Settings panel shows |
+| `MYPAINT_MOUSE_PRESSURE` | The mouse's pressure, % (default 50) |
+| `MYPAINT_TWIST` | The barrel rotation every stroke gets, degrees |
+| `MYPAINT_PANEL_SCALE` | The palette's own Scale (0 = the UI Scale; 1 to 8 in half steps, e.g. `1.5`) |
+
+---
+
+## Brush Palette — Shapes and Sizes
+
+**View > Panels > Brush Palette** opens a dock panel for the brush that the **Brush**, **Eraser**, **Line** and shape tools paint with. It works in any dock shape - a narrow column, two columns, along the top or bottom, or floating. The grid of sizes wraps to the width it gets and scrolls in the height.
+
+- **The shape chips** at the top: **ROUND**, **SQUARE**, and two **SLANT** nibs (`/` and `\`), calligraphy pens that make thick and thin lines depending on the stroke's direction.
+- **SIZE** picks the size (1 to 101 px, as `[` / `]`). **SOFT** fades the edge over that much of the radius: 0 is hard, 100 is feathered all the way from the centre. Soft works on round and slant brushes; a square brush stays hard.
+- **The grid** shows every size as it paints, in the current shape and softness. Click one to use it. The wheel over the grid scrolls it, or changes the size when every size already shows.
+- The sliders take the universal mouse controls: the wheel (**Shift** for 10), a middle-click or a double-click to reset, a double-click on the value to type one.
+
+DRAW.cfg `[BRUSH_PALETTE]`: `BRUSH_PANEL` (it shows), `BRUSH_PANEL_SCALE`, `BRUSH_PANEL_CELL` (thumbnail px, 16..64), `BRUSH_SOFT` (the softness, kept between runs). A `.draw` file remembers a slant shape.
+
 ## Drawer Panel — 96 Reusable Slots
 
 > 🎯 **Goal:** Organize and reuse brushes and patterns.
@@ -421,7 +578,9 @@ animated GIF or APNG (its frames, as a player shows them), a PNG or `.draw` with
 cells), or a plain picture that is a row or column of squares (a strip). The cels are cropped
 to the area anything is drawn in, keeping each cel's place. Drop such a file on a Drawer bin
 and it lands there as an AnimBrush bin (the bin under the pointer if it is empty, else the
-first free one); a picture without frames dropped on a bin is an ordinary brush, as before.
+first free one; with **Settings → General → Drag + Drop → Bins** set to *Import to Dropped
+Bin*, the bin under the pointer, replacing its brush); a picture without frames dropped on a
+bin is an ordinary brush, as before.
 
 **AnimBrush bins.** `Shift`+click a bin while you hold an AnimBrush and the bin keeps every
 cel: it shows cel 1 with a small film-strip badge holding the cel count, and while you hover
@@ -440,7 +599,7 @@ DRAW 2.8 has **96 slots** per mode (earlier versions had 30). Sets and `.draw` f
 
 ### Mini palette
 
-The Drawer can show a **mini palette** beside its bins for quick FG / BG selection (left / right click). It is **off by default**: turn it on in **Settings → Panels → Drawer → Mini Palette**. With it off, the bins take its space (more columns and rows). For a full swatch panel, see **View → Swatches**.
+The Drawer can show a **mini palette** beside its bins for quick FG / BG selection (left / right click). It is **off by default**: turn it on in **Settings → Panels → Drawer → Mini Palette**. With it off, the bins take its space (more columns and rows). For a full swatch panel, see **View → Panels → Swatches**.
 
 ### Narrow and wide toolboxes
 
@@ -452,11 +611,25 @@ set its columns in a workspace):
 - **Not every row fits:** **`Shift`+wheel** over the bins scrolls them. The plain wheel still switches `.dset` sets.
 - **The bins fill the width:** they grow to span the drawer, so no strip is left at the right.
 - **See a bin big:** hover it and the Preview panel shows it enlarged (Bin Quick Look, see Chapter 11).
-- **Zoom:** **`Ctrl`+wheel** over the bins zooms them: wheel up gives fewer, bigger bins per row (down to 1), wheel down gives more, smaller ones (up to 12). DRAW remembers the zoom (`DRAWER_BIN_COLS` in DRAW.cfg). To go back to the automatic size, right-click a bin and choose **Bin Size: Auto**.
+- **Zoom:** **`Ctrl`+wheel** over the bins zooms them: wheel up gives fewer, bigger bins per row (down to 1), wheel down gives more, smaller ones (up to 12). DRAW remembers the zoom (`DRAWER_BIN_COLS` in DRAW.cfg). To go back to the automatic size, right-click a bin and choose **Bin Size: Auto**. Docked in a row along the top or bottom, the bins run across the row instead, so there `Ctrl`+wheel sets how many rows of bins fit the row's height: wheel down gives 2, 3… rows of smaller bins (up to 6), wheel up goes back to one row as tall as the row (`DRAWER_ROW_BIN_ROWS`). For bigger bins than that, drag the row's edge to make it taller.
+- **Show only some kinds of bin:** right-click a bin. Under **Show** you can tick which kinds of bin the drawer shows. Patterns and gradients: **Any Colors** (colours of their own), **FG + Transparent**, **BG + Transparent** and **FG + BG** (opaque FG and BG). Brushes: **Static Brushes** and **Anim Brushes**. The menu stays open, so you can tick several in a row. A pattern with FG, BG and transparent pixels shows only while both FG + BG and FG + Transparent are ticked, so FG + BG on its own gives only fully opaque patterns. DRAW paints a one-colour pattern in the FG colour, so patterns never have the BG + Transparent kind (it's greyed out). While bins are hidden, dragging bins to reorder them is off. DRAW remembers the choice for each mode (`DRAWER_FILTER_BRUSHES` / `_PATTERNS` / `_GRADIENTS` in DRAW.cfg).
+- **Jump to a set:** the same menu has a second column listing every set for the mode (the ones the wheel steps through), with a tick on the loaded one. It sits beside the menu, its top level with the menu's top and no taller than the menu; when there are more sets than fit, scroll it with the wheel or the **- More Above -** / **- More Below -** rows. It opens scrolled to the loaded set. Click one to load it; the menu stays open, so you can try one after another.
+
+### Editing a pattern
+
+Right-click a pattern bin and choose **Edit Pattern…** (**New Pattern…** on an empty bin, which starts an 8×8 pattern). The pattern opens as a page of its own, zoomed in, with Tile Preview on, so you see it repeat and can paint across the edges. Every tool works on it. The picture you were working on is put aside and comes back when you finish, though its undo history does not come back with it.
+
+- **Inks:** the FG and BG colours when you start are the pattern's two *inks*. Pixels painted in exactly those colours are FG ink and BG ink: when you later paint or fill with the pattern, FG ink takes the FG colour of the moment and BG ink the BG colour (or stays clear while the BG is transparent). Any other colour stays as it is, so a pattern can mix inks with fixed colours. Clear pixels stay clear.
+- **The menu bar** shows the session's chips: **Pattern W×H** · **Inks** (the two ink colours; click to make them the FG and BG again after painting with another colour) · **Auto Inks** (for a pasted two-colour tile: its less used colour becomes the FG ink, the other the BG ink) · **Tile** (Tile Preview on / off) · **Done** · **Cancel**.
+- **Done** (`Ctrl+Enter`, the chip, or the bin's right-click menu): the page's visible layers become the pattern, and your picture comes back. **Cancel** brings the picture back and leaves the bin as it was.
+- To make patterns from a sheet of tiles: copy one tile, start a **New Pattern…**, paste it, crop the page to the tile with the Crop tool, then **Auto Inks** and **Done**.
+- Opening or making another document during the session ends it; DRAW asks first if the picture you put aside had unsaved changes.
+
+The inks are saved with the pattern in `.dset` sets and `.draw` files. An older DRAW reads such a pattern in the colours it was edited in.
 
 ### 1-bit patterns
 
-Patterns can be stored with **opaque backgrounds** (1-bit black/white) so that flooding with a 1-bit pattern under a colored FG produces classic Aldus PageMaker / DPaint dither patterns.
+Patterns can be stored with **opaque backgrounds** (1-bit black/white) so that flooding with a 1-bit pattern under a colored FG produces classic Aldus PageMaker / DPaint dither patterns. A pattern of one colour on clear, or of two colours, without inks of its own (see *Editing a pattern*) is read this way: its less used colour paints as the FG, the other as the BG.
 
 ### Paint modes
 

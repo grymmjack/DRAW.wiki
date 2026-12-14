@@ -8,7 +8,7 @@
 
 > 🎯 **Goal:** Understand what DRAW is and why it exists.
 
-DRAW is a pixel art editor written entirely in [QB64-PE](https://github.com/QB64-Phoenix-Edition/QB64pe) — a modern reimagining of Microsoft's QuickBASIC compiler. That alone would make it a curiosity. What makes it genuinely different is its signature party trick: **DRAW can export your pixel art as runnable QB64 source code**. Open the resulting `.bas` file in any text editor, hit compile, and your sprite is reborn as a self-contained BASIC program that draws itself pixel by pixel.
+DRAW is an art editor written entirely in [QB64-PE](https://github.com/QB64-Phoenix-Edition/QB64pe) — a modern reimagining of Microsoft's QuickBASIC compiler. That alone would make it a curiosity. What makes it genuinely different is its signature party trick: **DRAW can export your pixel art as runnable QB64 source code**. Open the resulting `.bas` file in any text editor, hit compile, and your sprite is reborn as a self-contained BASIC program that draws itself pixel by pixel.
 
 The project takes its inspiration from the legends of the genre — BR0DERBUND's **DazzleDraw** (on the Apple ][), Electronic Arts' **Deluxe Paint** (DPaint DP2 enhanced for DOS), **Grafx2** by Sunset Design, Cosmigo's **ProMotion**, a little **Inkscape**, a little **GIMP**, and of course Adobe **Photoshop**, as well as the other DP spiritual heirs that followed including **DPaint.js**, etc. If you grew up with Amiga art, DOS demoscene tools, or the modern Aseprite, or LibreSprite, DRAW will feel familiar within seconds.
 
@@ -75,10 +75,12 @@ A second tier of **hidden panels** can be summoned on demand:
 - **Drawer Panel** — 30 reusable brush / pattern / gradient slots.
 - **Edit Bar** (`F5`) — quick edit actions.
 - **Advanced Bar** (`Shift+F5`) — 26+ toggles.
+- **PANELS Bar** (View → Panels → PANELS Bar) — a button for every panel View shows or hides, lit while that panel is showing.
+- **I/O Bar** (View → Panels → I/O Bar) — New, Open, Import, Save and Export in one strip.
 - **Preview Window** (`F4`) — magnifier or floating image.
 - **Character Map** (`Ctrl+M`) — 16×16 glyph grid for text-mode work.
 
-Every dockable panel can be flipped to the opposite side with **Ctrl+Shift+Click** on its title or icon area. Panels can also be dragged by their title into stacks, tabs and floating windows, and the floating windows dock beside them (see [Chapter 22](22%20-%20Workspaces%20Capture#moving-stacking-tabbing-and-floating-panels)). `F11` toggles *all* UI for distraction-free drawing; `Ctrl+F11` keeps only the menu bar; `Tab` toggles the toolbar alone.
+Panels are dragged by their title into stacks, tabs and floating windows, and the floating windows dock beside them (see [Chapter 22](22%20-%20Workspaces%20Capture#moving-stacking-tabbing-and-floating-panels)). `F11` toggles *all* UI for distraction-free drawing; `Ctrl+F11` keeps only the menu bar; `Tab` toggles the toolbar alone.
 
 <div class="page-break"></div>
 

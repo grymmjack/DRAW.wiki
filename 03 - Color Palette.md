@@ -8,7 +8,7 @@
 
 > 🎯 **Goal:** Select, swap, and manage colors.
 
-The palette strip across the bottom of the screen is the fastest way to choose colors. **Left-click a swatch** to set the foreground (FG) color; **right-click a swatch** to set the background (BG) color. The active FG and BG swatches are echoed in the status bar.
+The palette strip (along the bottom of the screen unless you move it) is the fastest way to choose colors. **Left-click a swatch** to set the foreground (FG) color; **right-click a swatch** to set the background (BG) color. The active FG and BG swatches are echoed in the status bar.
 
 | Action | Key / mouse |
 | --- | --- |
@@ -18,8 +18,11 @@ The palette strip across the bottom of the screen is the fastest way to choose c
 | Scroll the palette strip | Mouse wheel over strip |
 | Fast-scroll 32 colors at a time | `Shift` + Mouse wheel |
 | Strip size: max rows, max columns, chip height, chip width | Right-click a blank part of the strip (no color) |
+| Move the strip to the bottom, top, left or right edge | Right-click a blank part of the strip → **Edge** (or *Settings → General → Palette Strip → Strip Edge*) |
 | Temporary FG eyedropper (any tool) | `Alt`+Left-click on canvas |
 | Temporary BG eyedropper (any tool) | `Alt`+Right-click on canvas |
+
+**The strip on another edge.** Along the **top** the strip sits under the menu bar, with the palette name at its right end, and the docks and canvas start below it. On the **left** or **right** it is the bottom strip turned sideways: a column the height of the window (under the menu bar, down to the status bar), the palette dropdown at the top and the chips filling columns from the top down. Its size settings turn with it: *max rows* becomes the number of chip columns, and the up / down buttons scroll it. The side docks lay out beside it. Where the strip sits is saved in DRAW.cfg (`PALETTE_STRIP_EDGE`) and kept per workspace.
 
 **Paint opacity** — the keys `1` through `9` set strokes to 10–90% opacity, and `0` returns to fully opaque 100%. DRAW uses **per-stroke compositing**, which means a 50% stroke that overlaps itself does not get *more* opaque the way Photoshop's brush would; the stroke is rendered once at the end as a single 50% pass. This makes for predictable, pixel-art-friendly results.
 
@@ -47,20 +50,20 @@ Use the opacity slider in the organizer of the toolbox to set whatever opacity l
 
 > 🎯 **Goal:** Use the full RGB color picker and the live Color Mixer.
 
-Click either the FG or BG swatch in the status bar to open the **Color Picker**. It supports true 24-bit RGB selection plus a hex input field. The Picker tool (`I`) on the canvas pairs an eyedropper with a **loupe overlay** that magnifies the area under the cursor and prints the RGB and hex values for the pixel you'd sample.
+Click either the FG or BG swatch in the status bar to open the **Color Picker**. It supports true 24-bit RGB selection plus a hex input field. Right-click the picker for its **Scale** (Auto or 1×–8×; sizes too big for the window are greyed): it opens again at that size with the color you had. It shares the Color Mixer's Scale. The Picker tool (`I`) on the canvas pairs an eyedropper with a **loupe overlay** that magnifies the area under the cursor and prints the RGB, alpha (**A:** 0–255), position and hex values for the pixel you'd sample. Under the box the hex comes with the pixel's opacity in percent (`#FDFDFD 50%`), so a see-through pixel shows as one: the loupe reads the picture you see, every visible layer merged, and a see-through pixel keeps the colour it was painted in. The Preview window's loupe shows the same.
 
-The **Color Mixer panel** is a floating, persistent alternative to the modal picker. Open it from `View → Color Mixer` (or via the Command Palette). It exposes:
+The **Color Mixer panel** is a floating, persistent alternative to the modal picker. Open it from `View → Panels → Color Mixer` (or via the Command Palette). It exposes:
 
 - RGB sliders — adjust Red, Green, Blue independently.
 - HSV sliders — adjust Hue, Saturation, Value.
 - A hex input field — paste any hex value directly.
 - FG and BG swatches — click to apply the mixed color.
 
-Because the mixer is non-modal, you can keep it open while drawing and tweak colors live. Its visibility is persisted in `DRAW.cfg`.
+Because the mixer is non-modal, you can keep it open while drawing and tweak colors live: every change applies at once, so it has no OK / Cancel buttons (floating or docked; those belong to the picker a dialog opens for one color). Its visibility is persisted in `DRAW.cfg`.
 
 ### 3D Color Space — OKLab, CIELAB, XYZ & RGB
 
-`View → 3D Color Space` opens a floating panel that shows every color your screen can display (the sRGB gamut) as a 3D solid. Different color spaces arrange those same colors differently:
+`View → Panels → 3D Color Space` opens a floating panel that shows every color your screen can display (the sRGB gamut) as a 3D solid. Different color spaces arrange those same colors differently:
 
 - **OKLAB** (default): a perceptual space (Björn Ottosson, 2020). Equal distances look like equal differences to your eye. It looks like a tilted droplet with black at the bottom and white at the top.
 - **LAB**: CIELAB (1976), the classic perceptual space.
@@ -83,6 +86,19 @@ Gradient fills blend in **OKLab** by default (`Settings → Panels → Color Ble
 
 `Palette → Generate OKLCh Ramp from FG` turns the FG color into a new palette: an evenly spaced dark-to-light ramp of the same hue. It's saved under your *Created* palettes as `Ramp RRGGBB` and selected straight away. The same Settings section controls the number of colors, the darkest and lightest lightness, a hue shift at the ends (warmer lights and cooler darks), and how much color the ends keep.
 
+### Golden Ratio Colors
+
+`Palette → Generate Golden Ratio Colors from FG` builds a four-color scheme from the FG, every step a golden ratio number (hue, saturation and brightness as a color picker shows them):
+
+| Color | How |
+|---|---|
+| **Main** | the FG |
+| **Accent** | the hue turned back 137.5° (the golden angle, 360 − 360 ÷ 1.618), same saturation and brightness |
+| **Complementary** | a soft tint of the main color: saturation × 0.382, brightness 38.2% of the way to full |
+| **Contrast** | a deep shade of the main color: brightness × 0.382 |
+
+For example, teal `#00B2A9` gives `#B27500`, `#80CFCB` and `#004441`. It's saved under your *Created* palettes as `Golden RRGGBB` and selected straight away.
+
 ### Pigment Mixing — Mix Brush & Mix Palettes
 
 Light mixes additively, so on a screen blue + yellow makes gray. Paint mixes *subtractively*: each pigment absorbs part of the spectrum, so blue + yellow paint makes green. DRAW models paint with **Kubelka–Munk** pigment mixing, using a port of [Spectral.js](https://github.com/rvanwijnen/spectral.js).
@@ -102,7 +118,7 @@ Light mixes additively, so on a screen blue + yellow makes gray. Paint mixes *su
 
 > DRAW's various color widgets and doo-dads
 > ![Color Widgets](https://raw.githubusercontent.com/grymmjack/DRAW/main/docs/MANUAL/images/ch03-color-widgets.png)
-> 1. Color Mixer — `View → Color Mixer`
+> 1. Color Mixer — `View → Panels → Color Mixer`
 > 2. Mini Palette — Always visible as part of Tool Box
 > 3. Color Strip — Can be hidden, shows (4) Palette
 > 4. Palette Picker — Choose a palette for editing
@@ -135,7 +151,7 @@ Palette workflows DRAW supports natively:
 
 > 🎯 **Goal:** Keep your own swatch sets — ramps, gaps and all — one click away, beside the palette strip.
 
-**View → Swatches** opens a panel with a grid of color swatches. It does not replace the palette strip: the strip stays the document's palette, and the Swatches panel shows any swatch set you like next to it.
+**View → Panels → Swatches** opens a panel with a grid of color swatches. It does not replace the palette strip: the strip stays the document's palette, and the Swatches panel shows any swatch set you like next to it.
 
 - **Left-click** a swatch → it becomes the **FG** color. **Right-click** → **BG**.
 - The FG swatch gets a double frame and the BG swatch a single one, so you can see where you are in the set.

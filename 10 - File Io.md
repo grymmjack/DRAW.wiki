@@ -8,6 +8,80 @@
 
 > 🎯 **Goal:** Understand all file format options.
 
+### New image (File → New…, `Ctrl+N`)
+
+File → New first asks about unsaved changes, then opens the **NEW IMAGE** dialog. The tabs of tiles are on the left; on the right are the CANVAS settings and three columns that set up how you will draw (see *Setting up the drawing* below). A preset can hold all of it. If the dialog doesn't fit your window, the columns scroll. The tile list scrolls too: its last row peeks in at the edge to show there is more.
+
+The dialog opens by itself when DRAW starts (with no file to open). Untick **SHOW ON STARTUP**, beside OK, to start on a blank canvas instead; it is also in Settings → General (*Show New Image on Startup*, `NEW_IMAGE_ON_STARTUP` in DRAW.cfg).
+
+| Part | What it does |
+| --- | --- |
+| Tabs (left) | **COMMON**: the size tiles. **SYSTEMS**: set-ups for old computers and consoles. **QB**: the QBasic / QB64 `SCREEN` modes. **USER**: your saved presets. The dialog opens on the tab you used last. |
+| Size tiles (COMMON) | 16×16 up to 3840×2160. Click one to set WIDTH and HEIGHT; double-click to make the image straight away. The tile matching the size you have typed lights up. |
+| SYSTEMS | One tile per machine: a short name across the top (ANSI TEXT, APPLE ][ LO, C=64 PETSCII, EGA 1 …), a picture of it, and its size under it as `640x400` (hover for the full name; a machine with no picture yet shows its name instead): ANSI 80×25 / 80×50, Apple ][ lores / hires, Mac Classic, Atari 2600 / 400 / 800, Atari ST low / medium / high, Amiga lores (PAL, NTSC) and Workbench, BBC Micro, C=64 hires / multicolor, C=64 PETSCII, PET PETSCII, VIC-20, Teletext, ZX Spectrum, Amstrad CPC, CGA, EGA modes 1–4 (QBasic `SCREEN 7`–`10`), VGA, SVGA, Game Boy, NES, SNES, Genesis, MSX, PICO-8, TIC-80 and Commander X16 (320×240, its 256-colour VERA palette). Clicking one sets the size, palette, pixel shape and grid it needs (the C=64 multicolor tile: 320×200, 2X1 wide pixels, the C=64 palette); the hint line says what it is. BG COLOR, # FRAMES and # LAYERS stay as you set them. Double-click to make the image straight away. Machines with no fixed palette (Amiga lores, SNES, Genesis) keep your current one. The text-mode ones (ANSI 80×25 / 80×50, C=64 PETSCII, PET PETSCII) also pick the Text tool with **TEXTMODE** on (ANSI 80×25 / 80×50 or PETSCII 40×25, so the first click on the canvas makes a cell-grid layer; see *TEXTMODE ART* in chapter 7), in Character Mode with their font (QB64's 8×16 / 8×8, PETSCII, the PET's PETSCII), the character map and grid, and their colours: gray on EGA, light blue on C=64 blue, PET green on black. |
+| QB | One tile per `SCREEN` mode QB64 has: `SCREEN 0` text (80×25, 40×25, 80×50), 1, 2, 7, 8, 9, 10, 11, 12 and 13. Each sets the mode's size and palette (`SCREEN 13`: 320×200, VGA's 256 colors), with the grid set to its character cell (8×8, 8×14 or 8×16; shown for the text modes) so text and `LOCATE` positions line up. Click to load, double-click to make. |
+| USER | Your saved presets as tiles: click to load one, double-click to make it. |
+| WIDTH / HEIGHT | 1 – 4096 pixels. The **chain** icon beside WIDTH links them: change one and the other follows the shape they had when you linked them. The **flip** icon beside HEIGHT swaps them (portrait ↔ landscape). |
+| FILL | The fill of the Background layer. Click for the color picker; right-click for transparent (the checkerboard, marked CLEAR). |
+| FG / BG | The paint colors the new image starts with (right-click: none). |
+| PALETTE | The palette to switch to with the new image: click for the list (each with its first colors), or turn the wheel over it to step through them; a middle-click puts it back. **CURRENT** keeps the palette you have; **RANDOM** picks a different one every time you make an image. A C64 or DOS EGA setup is a preset with the palette, size and grid together. |
+| PIXEL | **1X1**: square pixels. **2X1**: wide pixels, the old double-width look: the image starts with a 2×1 custom brush painting in the FG color (the Brush tool), on a 2×1 grid snapped to the cell centers, so every stroke lands on whole wide pixels. Picking 2X1 fills in the GRID settings for it and turns SHOW off (a grid every 2 pixels is mostly noise; tick SHOW to have it anyway); picking 1X1 again puts the grid and SHOW back. Any tool that uses the custom brush paints wide pixels; clear the custom brush to draw single pixels again. |
+| # FRAMES | More than 1 makes a sprite sheet of frames that size: as many to a row as fit in 4096 pixels, then more rows. The sheet's size shows above OK. |
+| # LAYERS | Layer 1 is the Background; the others start clear. The top one is selected. |
+| GRID | SHOW (a checkbox): whether the grid is on for the new image. TYPE (square, isometric, 45°, hex), cell WIDTH / HEIGHT (1 – 512), and SNAP: a checkbox for snap on/off, then snap to the cell edges or the cell centers. |
+| GRID OFFSET | Where the grid starts, X / Y in pixels. |
+| OK / Enter | Makes the image, zoomed to fit the window (as Open does). X / Esc cancels. |
+
+**Lists** (palette, tool, font, MyPaint brush, workspace): Home / End / PgUp / PgDn move through them, typing jumps to the first entry starting with what you typed, Enter picks, Esc closes; in long lists (1000+ fonts) the wheel moves 4 rows a notch.
+
+**Number fields:** type in them, Tab / Shift+Tab to move between them, the wheel nudges by 1 (Shift: 10), and a middle-click puts a field back to the value it opened with. Values out of range are pulled into range when you leave the field.
+
+**Presets:** type a name in the PRESET field and click **SAVE** to keep every setting under that name: the canvas and the whole setup (every option in the three columns, as set or as DRAW has it now). The **▼** at the end of the name field lists your presets, and so does the **USER** tab: pick one to fill the dialog. Picking a SYSTEMS tile puts its name in the field, so SAVE keeps your own copy of it (with your BG, frames and layers). **DELETE** deletes the named preset (it asks first). A preset named **DEFAULT** is what the dialog opens with, so save your usual setup under DEFAULT to make it the starting point; delete it to go back to DRAW's own defaults (`DEFAULT_CANVAS_SIZE_W/H`, `DEFAULT_LAYER_BG_COLOR`). Presets are small text files in the `NEW-IMAGE-PRESETS` folder of DRAW's data folder (`DRAW --dir-data`). The SYSTEMS and QB tiles are the same kind of file, shipped in `ASSETS/PRESETS/NEW-IMAGE/SYSTEMS/` and `.../QB/` (with a `NAME=` and a `NOTE=` line for the tile and its hint, and for SYSTEMS a `SHORT=` line for the tile's caption and an `ICON=` line naming its picture in the theme's `IMAGES/NEW-IMAGE/SYSTEMS/` folder).
+
+The grid settings apply to the grid itself (as if you had set them from the Drawer or Settings) and are remembered; SHOW turns the grid on or off for the new image (View → Grid, `'`, still toggles it afterwards). A preset keeps all of it: palette (by its file name, e.g. `PALETTE=EGA (16)`), `PIXEL=1X1` / `2X1` and `GRID_SHOW=1` / `0` are lines of the preset file like the rest.
+
+#### Setting up the drawing
+
+The three columns on the right set up how you will draw, not just the canvas. An option you leave alone shows what DRAW has now and stays that way. An option you change, or one a preset sets, is applied when you click OK. A middle-click puts an option back to the value the dialog opened with; a right-click sets a color to none / the theme's.
+
+A small mark beside a row's name means OK will change something there (a value you or a preset set that differs from what DRAW has now). Point at a row's name to see the hint.
+
+**Back to the defaults:** **RESET** on each column's header puts that column back to DRAW's factory defaults: what a fresh DRAW starts with (the Brush tool at size 1, white on clear, Tiny5 at 8, text styles off, Character Mode off, DRAW.cfg.default's grid, checks and CRT, the Default 2 workspace, no reference image). **RESET ALL** (on the PRESET row) does every column. Right-click a row's name to reset just that row. OK then applies them, like Settings' RESET ALL TO DEFAULT. Hold **Shift** to clear instead: Shift+click RESET / RESET ALL, or Shift+right-click a row's name, and that part goes back to showing what DRAW has now, which OK leaves alone. The palette stays CURRENT either way.
+
+| Section | Options |
+| --- | --- |
+| VIEW | **WORKSPACE**: the workspace to switch to (applied first, so a preset's own tool and colors win over the workspace's start-up ones). **REFERENCE**: an image to trace, fitted to the new canvas (click: pick a file; right-click: none, which clears the one you have), with SHOW and its opacity (5 – 100 %). **CRT**: the CRT effect on / off, and **SETTINGS…**, the regular CRT dialog. Its settings go into the preset; DRAW's own CRT settings only change when you click OK. |
+| GRID | As above, plus the grid line **COLOR** (right-click: the theme's) and **OPACITY** (0 = the theme's). |
+| OVERLAYS | **PIXEL GRID** and the transparency **CHECKS**, each on / off with its strength, and the two check **COLORS**. **ALL** turns the grid, the pixel grid and the checks on or off together. (Settings → Appearance also has *Show Checks* and *Check Strength* now.) |
+| SNAPPING | **ANGLE**: the steps Ctrl+Shift lines snap to: 15°, 30°, 45°, 90°, or **PX**, the clean pixel-art slopes (1:1, 2:1, 1:2 …). **GUIDES**: smart guides SHOW / SNAP. |
+| CHARACTERS | The character grid SHOW / SNAP and the Character Map SHOW, sized to the Text tool's font. |
+| TOOLS | **START WITH**: the tool the image starts with (any of 24, the marquee variants and smart shapes too). **BRUSH SIZE** (odd sizes, 1 – 101), **SHAPE** (round, square, /, \), **EDGES**: anti-aliased or pixel perfect (one or the other). |
+| PAINT | **MODE**: brush, pattern or gradient, with the Drawer's **BRUSH BIN**, **PATTERN** and **GRADIENT** to start on (a small picture of each beside its number; PATTERN has **TILE**, for images up to 512 × 512). **MYPAINT**: the MyPaint brush. **FILL**: Adjust and grid-cell fill. |
+| TEXT | The Text tool, ready for typing: **FONT** (or **RANDOM**, a different font each time), **SIZE** (TrueType fonts; bitmap fonts keep their own) and **AA**, **STYLE** B / I / U / S, **ALIGN**, **SPACING** (MONO, and **CHARACTERS**: Character Mode, which turns the character grid, snap and the map on with it), **OUTLINE** and **SHADOW** with their colors, size and offset. **TEXTMODE** with its kind (ASCII / ANSI / PETSCII) and **TM CANVAS** (80X25 / 80X50 / 40X25): the Text bar's TEXTMODE controls, so a click on the canvas makes a cell-grid layer. New text uses the FG / BG colors. |
+
+The shipped setups use this. **ANSI 80×25 / 80×50** start on the Text tool in Character Mode, using the CP437 font *QB64 8x16* / *8x8*, with the Character Map open and the character grid shown and snapped, light grey on black. Each **QB** `SCREEN` mode sets its own font: *QB64 8x8*, *8x14* or *8x16*. A preset sets up only the options it names. Picking another preset starts again from DRAW's current state, so the ANSI setup never carries over into the next tile you click. The other SYSTEMS presets, and the QB graphics modes (`SCREEN 1`–`13`), turn Character Mode, the character grid, its snap and TEXTMODE off, so text-mode work doesn't leave a pixel-art canvas snapping to character cells. On COMMON, the four sprite squares (16, 32, 64, 128) start with only the pixel grid: no grid, no grid snap, no transparency checks, no character grid and no TEXTMODE.
+
+**Sharing presets:** **EXPORT…** (on the PRESET row) writes the dialog as a `.nip` file wherever you choose. It also copies the files the preset uses that DRAW doesn't ship (the reference image, your own palette, a font you installed yourself), so the folder works on another machine. **IMPORT…** adds such a `.nip` to your USER presets and loads it. It puts the files from beside it where DRAW looks for them (the reference image with your presets, the palette in your palettes, the font in your fonts). If you already have a preset of that name, it asks before replacing it.
+
+**The color picker** (FILL) is DRAW's own, at the Color Mixer's size. Right-click it for **Scale**: Auto or 1×–8× (sizes too big for the window are greyed); it opens again at that size with the color you had, and the Color Mixer takes the same Scale.
+
+The dialog's icons are their own black-and-white images in the theme's `IMAGES/NEW-IMAGE/` folder (DEFAULT's when a theme has none), so a theme can redraw them. In Theme Edit mode (``Ctrl+Alt+` ``) the dialog can be inspected like the rest of DRAW: open it from the inspector's **DIALOGS ▸ NEW IMAGE** and point at a tile, field, list or icon to see its theme colors and image file.
+
+### System rules and MAKE LEGAL
+
+Some SYSTEMS presets (the ZX Spectrum, for one) also bring the machine's **rules**: how many colours an 8×8 cell may hold, which ones share a brightness, the screen-wide background and border. Such a picture shows the system as a **[SYSTEM]** chip at the right of the menu bar (click it: the rules on / off; the title says *RULES OFF*), and the apron around the canvas shows the border colour.
+
+- **With the rules on**, every stroke keeps them as it lands: the colours you draw win, the colour you painted over is replaced across the cell, and anything the palette lacks (soft edges, opacity) snaps to it. Each layer is kept legal on its own; a clear pixel shows what is behind it, and that colour counts.
+- **View → SYSTEM CLASHES** outlines the cells of what you see that break the rules, whether they are on or off.
+- **Image → MAKE LEGAL FOR <SYSTEM>…** makes a picture keep the rules with the least change you can see. The dialog shows the picture **BEFORE** and **AFTER**, the cells that break the rules outlined in each, and how many pixels change. **LAYERS**: **CURRENT LAYER**, or **EACH LAYER** (every visible pixel layer, bottom to top, each counting what is behind it). **DITHER**: **NONE** (a colour the palette lacks becomes its nearest) or **ORDERED** (it is dithered 4×4 first, for photos and gradients). **OK** changes the layers in one undo step; **CANCEL** (`Esc`) leaves them. It opens by itself when you turn the rules on for a picture that breaks them, and after **File → Import Image** into such a picture.
+
+**Palette systems.** The Amstrad CPC, Atari ST, Amiga and Game Boy presets have no cells: the whole screen counts. The CPC shows 16 of its 27 colours at once, the ST LOW 16 of 512 (8 levels each of red, green and blue), the ST MEDIUM 4, the Amiga LORES 32 of 4096 (16 levels), the Workbench 4, the Game Boy its 4 shades.
+
+- **With the rules on**, a colour the picture does not show yet is taken while there is room; once the picture shows as many as the machine allows, a new colour becomes the nearest one it already shows.
+- **SYSTEM CLASHES** outlines the 8×8 blocks holding a colour the palette lacks, a palette colour the hardware cannot show (off its levels), or one of the colours past the machine's count (the least used).
+- **MAKE LEGAL** keeps the most important colours (by least error) and moves the rest to them. On the ST and the Amiga it also offers **PALETTE**: **KEEP** (the palette stays) or **NEW FROM THE PICTURE** (a new palette for the picture at the hardware's levels, shown as swatches; **OK** makes it the palette, in the same undo step). It starts on NEW when the palette does not fit the machine.
+- **File → New** with the Amiga presets (which keep the palette you have) puts that palette on the Amiga's levels, at most 32 colours.
+
 ### Open / Import
 
 | Format | Shortcut / menu |
@@ -18,11 +92,28 @@
 | Photoshop (`.psd`) | File → Open Photoshop |
 | DeluxePaint (`.lbm` / `.iff`, ILBM or PBM) with cycle ranges | `Ctrl+O`, or File → Color Cycling → Open DeluxePaint / GrafX2 File |
 | GrafX2 GIF with cycle ranges | `Ctrl+O` (the ranges come along automatically) |
-| Import Image (oversized, interactive placement) | File → Import Image |
-| Drag-and-drop file onto window | Windows |
+| Import Image (oversized, interactive placement) | File → Import Image (on a TEXTMODE layer: a stamp of cells — see *TEXTMODE art* in chapter 7) |
+| Drag a file onto the window | See *Drag and drop* below |
 | Command-line argument | `DRAW path/to/file.draw` |
 
-**The Browser's preview** (View → Browser, and the File → Open dialog) shows the picture of the file you select — `.draw` projects too. An animated GIF or APNG, or a PNG / `.draw` with frames, plays there at its own speed (GIF and APNG delays; a sheet's FPS and holds), with a play / pause box and a seek track under it: click the box to pause or play, click the track to jump to a frame, drag along it to scrub.
+**The Browser's preview** (View → Panels → Browser, and the File → Open dialog) shows the picture of the file you select — `.draw` projects too. An animated GIF or APNG, or a PNG / `.draw` with frames, plays there at its own speed (GIF and APNG delays; a sheet's FPS and holds), with a play / pause box and a seek track under it: click the box to pause or play, click the track to jump to a frame, drag along it to scrub.
+
+### Drag and drop
+
+Drag a file from your desktop or file manager onto DRAW. Where you let go decides what happens, and you choose each result in **Settings → General → Drag + Drop**:
+
+| Drop it on | Default | Other choices |
+| --- | --- | --- |
+| The canvas | **Floating selection on the current layer.** The Move tool holds the picture: drag it into place, then `Enter` commits it as one undo step; `Esc` cancels. | New layer from file, Open file in current window, Open file in new window |
+| The layer panel | **New layer from file.** | Floating selection on the current layer |
+| A Drawer brush bin | **Append to free bin:** the bin under the pointer if it is empty, otherwise the first free one (a fresh page when every bin is full). | Import to dropped bin: the picture replaces the brush in the bin under the pointer |
+| The menu bar | **Open file in new window** (a separate DRAW). | Open file in current window |
+
+- Hold `Shift` while dropping to centre the picture on the canvas; without it, it goes to the top-left corner.
+- **Open file in current window** asks whether to save unsaved changes first (Yes / No / Cancel), as Recent Files does.
+- A picture bigger than the canvas floats at its full size (drag it around); with **New layer from file** it opens the interactive Image Import instead.
+- Some files ignore the setting: a sound goes to the animation's X-sheet, a `.drawlayer` (a layer sent from another DRAW window) always becomes a new layer, and a project — `.draw`, Aseprite, DeluxePaint ILBM, ANSI — opens as the document rather than being placed. An animated GIF or APNG dropped on the canvas of a document with frames becomes a clip, and one dropped on a Drawer bin becomes an AnimBrush (Ch. 9).
+- In `DRAW.cfg`: `DROP_CANVAS=FLOAT|NEW_LAYER|CURRENT_WINDOW|NEW_WINDOW`, `DROP_BINS=APPEND|DROPPED_BIN`, `DROP_LAYER=NEW_LAYER|FLOAT`, `DROP_MENUBAR=NEW_WINDOW|CURRENT_WINDOW` (or `--option DROP_CANVAS=NEW_LAYER` for one run).
 
 ### Save options
 
@@ -31,8 +122,9 @@
 | Save | `Ctrl+S` | Silent resave to current path. See *Saving an image you opened* below. |
 | Save As… | `Ctrl+Shift+S` | Prompt for new name and format. |
 | Flatten & Save | `Ctrl+Alt+Shift+S` | Write the merged image back to the file you opened (or last saved), in the same format — no layers kept, no `.draw`. Asks for a name only for an untitled document, a `.draw` project, or a format DRAW cannot write (PSD, Aseprite, LBM, ANSI). |
-| Export Selection | `Ctrl+Alt+S` | Save just the selected region. |
+| Export Selection | `Ctrl+Alt+S` | Save just the selected region. On a TEXTMODE layer the selected cells (the block, or the cells under the marquee) can go out as text art — `.ans` is the default. |
 | Export Layer as PNG | Layer menu | One-click per-layer PNG. |
+| Export Layers… | File menu | Every layer as its own file, named after the layer — see *Export Layers* below. |
 | Export Brush as PNG | `F12` | Current custom brush. |
 | Export Again | `Ctrl+Shift+E` | Repeat the last File → Export As with the same format and file name — no dialog. Opening or creating another document forgets it. |
 
@@ -45,7 +137,8 @@ Whatever way you open a file — File → Open, Recent Files, the command line (
 | `art.draw` | `art.draw` |
 | `art.png` | `art.png`, with your layers hidden inside (it is still a normal PNG everywhere else) |
 | `art.gif` / `.bmp` / `.jpg` / `.tga` / `.qoi` / `.ico` / `.hdr` | **Save .draw Beside Images** on (default): `art.draw` next to it, `art.gif` untouched.<br>Off: `art.gif` itself, flattened, in its own format (an animated GIF opened as frames is written back as an animated GIF). |
-| `art.psd` / `.aseprite` / `.lbm` / `.ans` | **on:** `art.draw` next to it. **Off:** asks where to save (DRAW cannot write these formats). |
+| `art.psd` / `.aseprite` / `.lbm` | **on:** `art.draw` next to it. **Off:** asks where to save (DRAW cannot write these formats). |
+| `art.ans` / `.asc` / `.bin` / `.xb` / `.txt` / `.nfo` / `.diz` (a TEXTMODE layer) | Either way: the text art itself (see *Saving text art*). |
 
 The setting is in **Settings → General → Saving**, or `SAVE_DRAW_SIDECAR=TRUE/FALSE` in `DRAW.cfg` (`--option SAVE_DRAW_SIDECAR=FALSE` for one run).
 
@@ -111,6 +204,44 @@ The signature feature: export your artwork as a self-contained `.bas` program. T
 
 <div class="page-break"></div>
 
+## Export Layers — Every Layer as Its Own File
+
+> 🎯 **Goal:** Get each layer out as a separate image named after the layer — for a game's sprites, a web page, or another program — with the files that describe where each one goes.
+
+**File → Export Layers…** opens a dialog set out top to bottom:
+
+<div align="center">
+  <img src="https://raw.githubusercontent.com/grymmjack/DRAW/main/docs/MANUAL/images/ch10-export-layers.png" alt="Chapter 10 - the Export Layers dialog: a packed sprite sheet with JSON, CSV, BAS data and source" style="max-width: 6.0in; width: 90%; height: auto;" />
+</div>
+
+| Section | Choices |
+| --- | --- |
+| **PRESET** | Type a name and **SAVE** to keep every choice below; the arrow lists your presets (pick one to load it); **DELETE** removes the preset named (it asks first, and is red only when that name is a saved preset). |
+| **LAYERS TO EXPORT** | **ALL LAYERS**, **VISIBLE LAYERS** (its eye on and every group above it shown) or **NAMED LAYERS** (only layers you renamed — not the automatic `Layer 3`). Group rows have no pixels of their own: their layers are exported, and the group gives `@GROUP@` and folders. **TRIM TO CONTENT** (on) makes each file just the layer's pixels, and `@POS_X@` / `@POS_Y@` say where it sat; off, every file is the whole canvas. **SKIP EMPTY** (on) writes nothing for a layer with no pixels. **RENDER BLEND MODES** (on) exports each layer as you see it: its opacity, and its groups', in the file's transparency, and its blend mode worked out against the layers below it. Stacked in order with no blend mode — in a game engine, a web page, or the generated `.bas` — the files look exactly like your picture. Off, each file holds the layer's own pixels. |
+| **FILE TYPE** | **PNG**, **GIF**, **DRAW** (a `.draw` holding that layer alone, the whole canvas, at 100 %) or **OTHER**: BMP, JPG, TGA, HDR, ICO, QOI. |
+| **EXPORT SOURCE CODE (.BAS)** | Also writes `@DOC_NAME@.bas`, a QB64-PE program that puts the picture back together, each layer at its place, bottom up. **EMBEDDED ($EMBED)** builds the images into the program, **EMBEDDED (DATA)** holds the pixels in DATA lines (no image files needed — the only choice for the DRAW type), **SIDECAR (_PUTIMAGE)** loads the exported files from beside it. |
+| **FILE NAMING** | **LAYER NAME AS-IS**, or **CUSTOM** with a template. Click a var under it to add it: `@DOC_NAME@ @GROUP@ @LAYER@ @WIDTH@ @HEIGHT@ @POS_X@ @POS_Y@ @MAG_PERC@ @INDEX@`. Characters a file name can't hold become `_`; a name used twice gets `-2`, `-3`. |
+| **MAGNIFICATION** | Any number of 50 %, 100 %, 200 %, 300 % and a CUSTOM 25–1000 % (nearest neighbour, so pixels stay sharp). Each one is a full set of files; with more than one, and no `@MAG_PERC@` in the name, `-100`, `-200`… is added. |
+| **PACK AS SPRITE SHEET** | **OFF** (separate files), **HORIZONTAL**, **VERTICAL** or **PACKED** (rows, tallest first). A sheet `@DOC_NAME@-sheet` replaces the separate files, one per magnification. **POWER OF 2 SIZE** rounds its width and height up to 16, 32, 64… |
+| **DATA FILES** | **JSON SIDE CAR** (`@DOC_NAME@.json`, the TexturePacker "hash" layout most engines read), **BAS DATA** (`@DOC_NAME@-data.bas`: the rectangles in DATA lines and a reader), **BAS UDT SPRITESHEET** (`@DOC_NAME@-sprites.bas`: a `TYPE`, the rectangles, a draw SUB and a demo), **CSV DATA** (`@DOC_NAME@.csv`, one line per file from the template; the vars above plus `@FILE@ @SHEET_X@ @SHEET_Y@`). They describe what was written, with or without a sheet. |
+| **DESTINATION** | The folder (made if it isn't there). The arrow lists the last 9 folders you exported to, and the dialog opens on the last one; **BROWSE…** picks one. **STORE LAYER GROUPS IN FOLDERS** puts a grouped layer in a folder named after its group (nested groups nest; names cut to `A-Z a-z 0-9 _ -`). |
+
+The line at the bottom says how many layers and files the choices make (or, under the mouse, what a control does). **EXPORT** writes them — if any are already there it asks before replacing them — and the status bar says how many were written. `Esc` or **CANCEL** closes without writing; `Tab` moves between the text fields; `Enter` exports (in the PRESET name it saves). The dialog opens next time with the choices you last exported with.
+
+With RENDER BLEND MODES on, a layer's file is how it looks over the layers below it; layers above it don't cover it. A hidden layer (ALL LAYERS) is exported as it would look if shown. The DRAW type keeps opacity and blend mode as the layer's own settings in each `.draw`, so the checkbox is greyed for it unless the source code is on (the program draws the layers as seen).
+
+From the command line, the same export runs without the dialog:
+
+```bash
+DRAW art.draw --export-layers out/                                   # the last export's choices (or the defaults)
+DRAW art.draw --export-layers out/ --export-layers-preset "Game sheet"   # a saved preset (or a .elp file)
+DRAW art.draw --export-layers out/ --export-layers-set SHEET=PACKED --export-layers-set JSON=1
+```
+
+`--export-layers-set KEY=VALUE` can be repeated; the keys are those of a preset file (`<data>/EXPORT-LAYERS-PRESETS/*.elp`: `WHICH`, `TYPE`, `SHEET`, `MAG_200`…).
+
+<div class="page-break"></div>
+
 ## Color Cycling Formats — Share the Motion
 
 > 🎯 **Goal:** Get color-cycling art out of DRAW in a form other people and programs can play, and bring cycling art in from DeluxePaint and GrafX2.
@@ -166,9 +297,15 @@ DRAW walk.draw --export-anim walk.sheet.bas    # the player + walk.sheet.png it 
 DRAW walk.draw --export walk.png --option ANIM_EXPORT_SCALE=2 --export-anim walk.gif
 DRAW walk.draw --tag jump --export-anim jump.gif   # just the frames tagged "jump"
 DRAW --sequence frames/run_0001.png --export-anim run.gif   # a numbered PNG sequence as frames
+DRAW art.draw --export-recording art-timelapse.apng --recording-fps 8 --recording-scale 2   # the canvas recording (time-lapse)
+DRAW art.draw --export-recording art-timelapse.gif             # ... as an animated GIF (up to 50 fps)
+DRAW art.draw --export-recording art-timelapse.png             # ... as a PNG sequence, one file per frame
+DRAW photo.png --action "Default Actions/Gray Negative" --export out.png   # an Actions palette action first, then the export
+DRAW --action "My Set/Thumbnail" --batch-in shots --batch-out thumbs        # the action on every image in shots/, saved to thumbs/
+DRAW --action "Thumbnail" --batch-in shots --batch-format draw             # ... as .draw files, in shots/batch-out/
 ```
 
-`.gif` and `.bas` mean the frames only with `--export-anim` (with `--export` they are the color cycling formats); `.apng`, `.json` and `.sheet.bas` work with either flag, and `--export walk.png` writes the picture flattened. Each export prints one line - `wrote PATH (summary)` or `FAILED PATH: why` - and the exit status is 1 when any of them failed. `--tag NAME` limits the animated exports to that tag's frames (the sprite sheet still has every frame and lists the tags); a name the document doesn't have fails the run before anything is written. `--sequence` opens the file named with all its numbered siblings (`run_0001.png`, `run_0002.png` ... or `run1.png` ... `run10.png`) as frames, in number order; a file the same as the one before it becomes a held frame (ANIM → Set Up → Import PNG Sequence... does the same from the menu). A document with a soundtrack (ANIM → Soundtrack...) exports its BAS players with the sound copied beside them as `walk-sound.ogg` (named after the `.bas`), and the program plays it in step with the frames; keep the two together. The batch runs in DRAW's own window for a moment, so on a server run it under Xvfb.
+`.gif` and `.bas` mean the frames only with `--export-anim` (with `--export` they are the color cycling formats); `.apng`, `.json` and `.sheet.bas` work with either flag, and `--export walk.png` writes the picture flattened. Each export prints one line - `wrote PATH (summary)` or `FAILED PATH: why` - and the exit status is 1 when any of them failed. `--export-recording` writes the document's canvas recording (History chapter) - `.apng`, `.gif` or a `.png` sequence; `--recording-fps` (default 10) and `--recording-scale` (1, 2, 4 or 8) go with it. `--tag NAME` limits the animated exports to that tag's frames (the sprite sheet still has every frame and lists the tags); a name the document doesn't have fails the run before anything is written. `--sequence` opens the file named with all its numbered siblings (`run_0001.png`, `run_0002.png` ... or `run1.png` ... `run10.png`) as frames, in number order; a file the same as the one before it becomes a held frame (ANIM → Set Up → Import PNG Sequence... does the same from the menu). A document with a soundtrack (ANIM → Soundtrack...) exports its BAS players with the sound copied beside them as `walk-sound.ogg` (named after the `.bas`), and the program plays it in step with the frames; keep the two together. `--action SET/NAME` (or just the action's name) plays an action from the Actions palette (History chapter) on the document before the exports; an action DRAW doesn't have fails the run and lists the ones it does. With `--batch-in DIR` it plays the action on every image in `DIR` instead (PNG, JPG, BMP, GIF, TGA, QOI, HDR, PCX, `.draw`; other files are skipped), saving each under the same name in `--batch-out` (default `DIR/batch-out`) as `--batch-format` (`png` by default, or `draw`, `gif`, `lbm` ... as `--export` takes them). A stop in the action does not wait in a batch. The batch runs in DRAW's own window for a moment, so on a server run it under Xvfb.
 
 <div class="page-break"></div>
 
@@ -201,7 +338,28 @@ If an **XBIN** carries an embedded **font** or a custom **palette**, the dialog 
 - **Import font** writes the font to `FONTS/ANSI Imports/` so it appears as a bitmap font for the Text tool.
 - **Import palette** writes a `.GPL` into your user palettes and refreshes the picker.
 
-You can also open ANSI art straight from the command line: `./DRAW.run artwork.xb`.
+### Opening text art (**File → Open**)
+
+**File → Open** opens `.ans` `.xb` `.xbin` `.bin` `.tnd` `.asc` `.nfo` `.diz` and `.txt` as **text**: a new document holding one editable TEXTMODE layer, sized to the art, instead of pixels. C=64 **PETSCII** opens the same way: a `.seq` file (40 columns, as a C=64 prints it) and a **Petmate** `.petmate` file (its screens stacked one under the other, in its upper or lower case set) become a PETSCII layer in the C=64 font and colours. Choose the **TEXTMODE** filter in the dialog to list only these; **ALL SUPPORTED** lists them with the images. The same happens when you open one from the command line (`./DRAW.run artwork.xb`), drop one on DRAW, or open one from the Browser. A very long text file opens cut to the most rows a TEXTMODE layer holds, and DRAW says so.
+
+The Browser and the file dialogs show these files as **thumbnails**, and the preview pane shows them too. Each is drawn from the file's top 100 rows at most, so a 100,000-line `.txt` previews as fast as a short one. The pictures are shrunk smoothly (antialiased), so the text stays readable.
+
+### Saving text art (**File → Save**)
+
+A document opened from text art saves back as text art: **Ctrl+S** writes the TEXTMODE layer to the same file, in its format. This works while you are typing in the layer too. The **.draw sidecar** setting does not apply here, because the text file holds everything the layer has.
+
+- `.ans`: ANSI with a SAUCE record.
+- `.asc`: plain text with a SAUCE record.
+- `.bin`: Binary Text with a SAUCE record.
+- `.xb`: XBIN, with the layer's palette and its font (when the font is 8 pixels wide) and a SAUCE record.
+- `.seq`: C=64 PETSCII, the codes a C=64 prints the screen with.
+- `.petmate`: a Petmate project with one screen, its character set and screen colour; cells on another background are written in reverse.
+- `.txt`, `.nfo`, `.diz`: plain text. They get a SAUCE record only when the layer has one, because the file came with it or you used EDIT SAUCE.
+- `.tnd`: DRAW cannot write TundraDraw. Ctrl+S asks for a name, with `.ans` filled in.
+
+**Save As** lists a **TEXTMODE** file type when the document has a TEXTMODE layer, and lists it first when that layer is the current one. Type a name ending in one of the types above. If the document has other layers, they are not in the text file. The status line says so; save a `.draw` to keep them.
+
+To get text art as **pixels** instead, use **File → Import ANSI…** (above).
 
 ### Exporting ANSI (**File → Export ANSI…**)
 
